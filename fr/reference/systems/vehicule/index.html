@@ -1,0 +1,4779 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Le mode d&#x27;emploi de WorldMint, l&#x27;éditeur de jeux 3D où l&#x27;on construit son jeu avec un agent IA.">
+      
+      
+      
+        <link rel="canonical" href="https://prezzzze.github.io/worldmint-docs/fr/reference/systems/vehicule/">
+      
+      
+      
+        <link rel="prev" href="../brouillard/">
+      
+      
+        <link rel="next" href="../zone/">
+      
+      
+        
+          <link rel="alternate" href="/worldmint-docs/fr/" hreflang="fr">
+        
+          <link rel="alternate" href="/worldmint-docs/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>Véhicule - WorldMint</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Aller au contenu
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="WorldMint" class="md-header__button md-logo" aria-label="WorldMint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WorldMint
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Véhicule
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Thème clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Thème clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Thème sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Thème sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/worldmint-docs/fr/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/worldmint-docs/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Recherche</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Recherche">
+  <button type="button" class="md-search__button">
+    Recherche
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="WorldMint" class="md-nav__button md-logo" aria-label="WorldMint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    WorldMint
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  WorldMint
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation et premier lancement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prise en main
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../editor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  L'éditeur
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  L'éditeur
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/scene-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  L'onglet Scène
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/game-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les systèmes et les réglages du jeu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/scripts-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  L'onglet Scripts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/viewport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  La vue 3D
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  La bibliothèque
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les propriétés
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Menus et raccourcis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les préférences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../editor/creator-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le mode Créateur
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  L'agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projets et scènes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le terrain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../city/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Villes et routes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  La lumière et les ombres
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les matériaux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les shaders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les règles et les menus du jeu
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Les règles et les menus du jeu
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le Déclencheur : « quand… alors… »
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Animer et faire des cinématiques
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../poses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ajuster la pose d'un personnage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mouvements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Créer un mouvement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../physics-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  La physique, les zones et la marche des personnages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../vehicles-joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Véhicules, articulations et chiffons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../game-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  L'interface du jeu : écrans, menus, listes, champs de saisie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les vidéos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les particules et les décalcomanies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../translations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Traduire son jeu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../saves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les sauvegardes de partie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le jeu à plusieurs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lobby-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Héberger son propre salon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../survival/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Faire un jeu de survie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les commandes du jeu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le son et la table de mixage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../display-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les réglages d'affichage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporter un jeu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../extensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Écrire une extension
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Questions fréquentes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../your-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vos données
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../whats-new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Nouveautés
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Référence
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Référence
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chaque élément de l'éditeur
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Systèmes de jeu
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22_3" id="__nav_22_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_22_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Systèmes de jeu
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accompagner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Accompagner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Armes à distance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Articulation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../barre_de_vie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Barre de vie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../besoins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Besoins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boutique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boutique
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../butin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Butin
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Carte
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../casse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Casse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coffres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coffres
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collecte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Collecte
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../combat-basique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Combat simple
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commerces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Commerces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dialogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decalcomanie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Décalcomanie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../declencheur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Déclencheur
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Effet de particules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alterations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Effets temporaires
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../endurance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Endurance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ennemis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ennemis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fabrication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fabrication
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interface
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inventaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inventaire
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jour_nuit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Jour et nuit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Journal de quêtes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Manche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Menu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mort et réapparition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Passage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Physique
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../population/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Population
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chiffon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Poupée de chiffon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Progression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Santé
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../savoir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Savoir
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../soins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Soins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brouillard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Volume de brouillard
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Véhicule
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Véhicule
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reglages-pour-tout-le-jeu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réglages pour tout le jeu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reglages-sur-chaque-objet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réglages sur chaque objet
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Réglages sur chaque objet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#champs-roues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Les champs de chaque « Roue »
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champs-emplacements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Les champs de chaque « Emplacement »
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commandes-ajoutees-au-jeu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Commandes ajoutées au jeu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evenements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Événements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Événements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-quil-annonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ce qu'il annonce
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#points-quun-script-peut-remplacer-gameoverride" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Points qu'un script peut remplacer (game.override)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-lagent-sait-de-ce-systeme" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ce que l'agent sait de ce système
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ce que l&#x27;agent sait de ce système">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vehicle-vehicule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vehicle (<code>vehicule</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vehicle (vehicule)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#several-players" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Several players
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zone
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zone de look
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Équipement
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les événements des systèmes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Les scripts de jeu (Luau)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ce que fait l'agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agent-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le guide de l'agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reglages-pour-tout-le-jeu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réglages pour tout le jeu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reglages-sur-chaque-objet" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Réglages sur chaque objet
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Réglages sur chaque objet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#champs-roues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Les champs de chaque « Roue »
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champs-emplacements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Les champs de chaque « Emplacement »
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commandes-ajoutees-au-jeu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Commandes ajoutées au jeu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evenements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Événements
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Événements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-quil-annonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ce qu'il annonce
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#points-quun-script-peut-remplacer-gameoverride" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Points qu'un script peut remplacer (game.override)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-que-lagent-sait-de-ce-systeme" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ce que l'agent sait de ce système
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ce que l&#x27;agent sait de ce système">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vehicle-vehicule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vehicle (<code>vehicule</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vehicle (vehicule)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#several-players" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Several players
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<!-- Page générée par tools/docs/generate.py : ne pas la modifier à la main, la régénérer. -->
+
+<h1 id="vehicule">Véhicule<a class="headerlink" href="#vehicule" title="Permanent link">&para;</a></h1>
+<p>Fait d'un modèle une voiture, une moto ou un bateau qu'on conduit. Une voiture : ses roues (choisies parmi ses enfants, trouvées par leur nom, ou détachées d'un modèle d'un seul tenant) tournent, braquent et suivent la suspension. Une moto : elle tient debout, penche dans les virages et peut tomber. Un bateau : sa coque flotte, mesurée sur son modèle, un moteur la pousse et un gouvernail la tourne ; il s'échoue sur la terre. Le joueur monte et descend avec la commande Utiliser, conduit avec les commandes du jeu, au clavier ou à la manette, et la caméra le suit.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifiant</td>
+<td><code>vehicule</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Se pose sur des objets</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Géré par le moteur</td>
+<td>oui : le moteur le fait vivre lui-même, sans script</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reglages-pour-tout-le-jeu">Réglages pour tout le jeu<a class="headerlink" href="#reglages-pour-tout-le-jeu" title="Permanent link">&para;</a></h2>
+<p>Dans le panneau <strong>Systèmes</strong> (mode Développeur), en ouvrant la carte du système.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce qu'il fait</th>
+<th>Nom dans le code</th>
+<th>Type</th>
+<th>Par défaut</th>
+<th>Limites ou choix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance pour monter (m)</td>
+<td>À quelle distance du bord du véhicule, en mètres, le joueur peut y monter avec la commande Utiliser (E, ou Y à la manette).</td>
+<td><code>distance</code></td>
+<td>Nombre</td>
+<td>2.5</td>
+<td>de 0.5 à 20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reglages-sur-chaque-objet">Réglages sur chaque objet<a class="headerlink" href="#reglages-sur-chaque-objet" title="Permanent link">&para;</a></h2>
+<p>Dans les <strong>Propriétés</strong> d'un objet ou d'un dossier qui porte le système, section <strong>Systèmes</strong>. Un dossier transmet ses valeurs à ce qu'il contient ; un objet peut changer une valeur pour lui seul.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce qu'il fait</th>
+<th>Nom dans le code</th>
+<th>Type</th>
+<th>Par défaut</th>
+<th>Limites ou choix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sorte de véhicule</td>
+<td>Une voiture roule sur ses roues. Une moto roule sur deux roues : elle tient debout seule, penche dans les virages et tombe si on la renverse. Un bateau flotte sur sa coque, mesurée sur son modèle : un moteur à l'arrière le pousse, un gouvernail le tourne, il tangue avec les vagues et s'échoue sur la terre. Posez le bateau sur l'eau d'un lac ou de la mer.</td>
+<td><code>sorte</code></td>
+<td>Choix dans une liste</td>
+<td>Voiture : des roues sur la terre</td>
+<td><code>voiture</code> : Voiture : des roues sur la terre<br><code>moto</code> : Moto : deux roues, l'une derrière l'autre<br><code>bateau</code> : Bateau : une coque sur l'eau</td>
+</tr>
+<tr>
+<td>Roues (vide : trouvées par leur nom)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Les objets rangés dans le véhicule qui sont ses roues. Vide : ceux dont le nom contient « roue », « wheel », « tire », « tyre » ou « pneu ». Sans roue trouvée, celles du modèle lui-même s'il est d'un seul tenant (voir « Roues du modèle »), sinon des roues invisibles sous le modèle (quatre aux coins d'une voiture, deux au milieu d'une moto). Leur taille vient de leur modèle.</td>
+<td><code>roues</code></td>
+<td>Liste de « Roue »</td>
+<td>(vide)</td>
+<td>une ligne par « Roue » : <a href="#champs-roues">ses champs</a></td>
+</tr>
+<tr>
+<td>Roues du modèle d'un seul tenant<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Quand aucune roue n'est rangée à part, cherche les roues dans le modèle lui-même : les pièces rondes posées en bas, vues de côté. En jeu, elles s'en détachent et tournent comme de vraies roues. Décoché : des roues invisibles le portent, et celles du modèle restent immobiles.</td>
+<td><code>roues_du_modele</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Inclinaison dans les virages (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>De combien la moto penche au plus dans un virage : 45 pour une moto de route, 55 pour une moto de course, 25 pour un scooter. Plus elle penche, plus elle tourne court à grande vitesse.</td>
+<td><code>inclinaison</code></td>
+<td>Nombre</td>
+<td>45</td>
+<td>de 0 à 70</td>
+</tr>
+<tr>
+<td>Équilibre (1 : ordinaire)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La force qui tient la moto debout et la redresse après un virage : 1 ordinaire, 2 très stable, 0,5 flottante.</td>
+<td><code>equilibre</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0.1 à 5</td>
+</tr>
+<tr>
+<td>Maniabilité (1 : ordinaire)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La vitesse à laquelle le guidon tourne quand on braque : 1 ordinaire (un quart de seconde d'un bout à l'autre), 2 vive, 0,5 lourde. Trop vive, un coup de guidon peut la coucher.</td>
+<td><code>maniabilite</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0.1 à 5</td>
+</tr>
+<tr>
+<td>Choc qui la déséquilibre (m/s)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Heurtée de côté (un rocher, une voiture), la moto perd l'équilibre un instant si sa vitesse de côté change d'un coup de plus que ceci, en mètres par seconde : l'élan la couche, ou elle se rattrape. 4 ordinaire, 8 robuste, 0 : jamais.</td>
+<td><code>choc</code></td>
+<td>Nombre</td>
+<td>4</td>
+<td>de 0 à 50</td>
+</tr>
+<tr>
+<td>Se cabosse aux chocs<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Coché : la voiture se cabosse là où elle est heurtée, d'autant plus que le choc est fort : contre un mur, son avant s'écrase et son capot se plie ; contre un poteau, la marque est étroite et profonde. Vaut pour tout modèle de voiture, d'un seul tenant ou en plusieurs objets ; ni ses roues ni son habitacle ne sont touchés. Ses pièces séparées (pare-chocs, capot, portières, rétroviseurs, feux) pendent puis tombent, ses vitres se fêlent puis se brisent (« Ce que tiennent ses pièces »). Sans effet sur un modèle animé (avec un squelette). game.repair_vehicle(id) la remet à neuf.</td>
+<td><code>casse</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Choc qui cabosse (m/s)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le plus petit choc qui cabosse, en mètres par seconde contre un mur : 3 ordinaire (environ 11 km/h). Un choc contre un objet plus léger ou qui cède compte pour l'énergie que la tôle reçoit. Se garer contre un mur, freiner, tourner ou frotter un trottoir n'y arrive jamais.</td>
+<td><code>casse_seuil</code></td>
+<td>Nombre</td>
+<td>3</td>
+<td>de 0.5 à 50</td>
+</tr>
+<tr>
+<td>Enfoncement au plus (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>La tôle ne s'enfonce pas plus, chocs cumulés, en mètres, et jamais jusqu'à l'habitacle. 0 : mesuré sur le modèle (contre un mur, un peu plus de la moitié de ce qu'il y a entre le pare-chocs et le pare-brise ; 15 cm au plus pour un coup donné par un script).</td>
+<td><code>casse_profondeur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Raideur de la tôle<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Plus elle est raide, moins un choc l'enfonce : un choc qui change la vitesse de 1 m/s l'enfonce de 1/raideur mètre. 26 ordinaire (environ 50 cm à 50 km/h contre un mur, comme une vraie berline ; un poteau entre plus loin), 60 robuste, 15 fragile.</td>
+<td><code>casse_raideur</code></td>
+<td>Nombre</td>
+<td>26</td>
+<td>de 1 à 1000</td>
+</tr>
+<tr>
+<td>Largeur d'un petit choc (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le rayon de la zone cabossée par un coup donné en un point (un script, un mât fauché), en mètres ; un gros coup tire la tôle plus loin autour. Contre un mur, un poteau ou une autre voiture, la zone est celle de l'obstacle. 0 : mesuré sur le modèle (6 % de sa longueur).</td>
+<td><code>casse_zone</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 3</td>
+</tr>
+<tr>
+<td>Ce que tiennent ses pièces<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Les pièces séparées du modèle (pare-chocs, capot, portières, rétroviseurs, feux, aileron) se tordent, pendent, puis tombent selon la force que chacune reçoit ; ses vitres se fêlent, puis se brisent, et un phare brisé n'éclaire plus. 1 ordinaire, 2 deux fois plus solides, 0 : rien ne tombe ni ne se brise. Un modèle d'un seul bloc n'a que ses vitres.</td>
+<td><code>casse_pieces</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0 à 10</td>
+</tr>
+<tr>
+<td>Plis en arêtes vives (essai)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Coché : une pièce à plat de la carrosserie, séparée dans le modèle (un capot, un couvercle de coffre), plie sous un choc le long de deux longues arêtes nettes, en A, inclinées vers le coin touché ; ses ailes, sur les côtés au-dessus des roues, plient avec elle en grands plans ; ce qui l'entoure la suit sans s'ouvrir, et ce qui est dessous reste dessous. Décoché : toute la tôle se froisse d'un seul tenant, comme avant. Un modèle d'un seul bloc garde la tôle froissée seule. Essai : décoché par défaut.</td>
+<td><code>casse_plis</code></td>
+<td>Oui ou non</td>
+<td>non</td>
+<td></td>
+</tr>
+<tr>
+<td>Ossature déformable (essai)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Coché : un choc par l'avant est calculé sur une ossature tirée de la forme de la voiture ; l'effort part du point touché et avance de proche en proche, et le pare-chocs et la calandre tombent quand leurs fixations cèdent. Contre un obstacle fixe, le calcul part un peu avant le choc et la tôle se plie dès le contact ; contre ce qui bouge ou cède, environ 0,3 seconde après. Un choc de côté, par l'arrière, entre deux voitures, une partie à plusieurs, une voiture d'un seul bloc ou qui porte une pièce montée gardent la casse ordinaire. Passe devant « Plis en arêtes vives ». Essai : décoché par défaut.</td>
+<td><code>casse_ossature</code></td>
+<td>Oui ou non</td>
+<td>non</td>
+<td></td>
+</tr>
+<tr>
+<td>Pièces corrigées<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>WorldMint trouve les pièces de la voiture sur sa forme. S'il se trompe, écrivez ici « nom de l'objet dans le modèle = pièce », séparés par des points-virgules : bumper_front, bumper_rear, hood, trunk, door_front_left, door_front_right, door_rear_left, door_rear_right, mirror_left, mirror_right, lamp_front_left, spoiler, exhaust ; ou « fixe » pour qu'il ne parte jamais. Exemple : Pot = exhaust ; Barre = fixe. Vide : ce que WorldMint a trouvé.</td>
+<td><code>casse_corrections</code></td>
+<td>Texte</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Vitesse perdue en fauchant un objet, au plus (km/h)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Quand ce véhicule heurte un objet qui porte le système Casse avec plus d'énergie qu'il ne lui en reste, l'objet cède et le véhicule continue sa route au lieu de s'arrêter net. Il perd l'énergie qu'il faut pour arracher l'objet et l'élan que l'objet emporte (un véhicule léger perd plus qu'un lourd), jamais plus que ceci, en km/h : 15 ordinaire (un mât de 150 kg pris au pied retire environ 4 km/h à une voiture de 1 200 kg lancée à 50 km/h). Avec une valeur basse, l'objet cède plus tôt. 0 : il ne perd rien. Un objet trop solide pour ce choc l'arrête comme un mur.</td>
+<td><code>fauche_perte</code></td>
+<td>Nombre</td>
+<td>15</td>
+<td>de 0 à 100</td>
+</tr>
+<tr>
+<td>Peut tomber<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Coché : renversée (un choc, un virage trop serré), la moto tombe sur le flanc et le conducteur est jeté à terre ; on la relève en remontant dessus avec la commande Utiliser. Décoché : elle ne penche jamais plus que son inclinaison, comme dans un jeu d'arcade.</td>
+<td><code>chute</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Avant du modèle</td>
+<td>Le côté du modèle qui est l'avant du véhicule. Les roues d'une voiture ou d'une moto de ce côté braquent ; l'hélice d'un bateau est du côté opposé. Une flèche le montre dans la vue 3D quand le véhicule est choisi.</td>
+<td><code>avant</code></td>
+<td>Choix dans une liste</td>
+<td>+Z (la plupart des modèles)</td>
+<td><code>+z</code> : +Z (la plupart des modèles)<br><code>-z</code> : −Z<br><code>+x</code> : +X<br><code>-x</code> : −X</td>
+</tr>
+<tr>
+<td>Masse (kg)</td>
+<td>Son poids, en kilos : une voiture 1 200, un kart 150, un camion 8 000, une moto 200, un scooter 110 ; un tout-terrain 2 200, un canot à moteur 1 200, une barque 150. Plus il est lourd, plus il pousse ce qu'il heurte et plus il lui faut de puissance ; un bateau lourd s'enfonce davantage. En eau profonde, une voiture lourde flotte plus tard : une berline de 1 200 kg vers 55 à 70 cm d'eau, un tout-terrain de 2 200 kg vers 85 à 95 cm (selon le volume de sa caisse).</td>
+<td><code>masse</code></td>
+<td>Nombre</td>
+<td>1200</td>
+<td>de 10 à 100 000</td>
+</tr>
+<tr>
+<td>Couple du moteur (N·m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Le couple du moteur, en newtons-mètres : il fait accélérer et monter les pentes. 250 pour une berline ordinaire, 150 pour une citadine, une moto ou un kart, 500 pour un 4 × 4 ou une sportive, 3 000 pour un camion. La pente la plus forte qu'il monte vient de ce couple, de sa masse, de ses roues motrices et de leur adhérence : sur route sèche, une traction ordinaire monte de 22 à 24°, un 4 × 4 en gamme courte vers 40°.</td>
+<td><code>puissance</code></td>
+<td>Nombre</td>
+<td>250</td>
+<td>de 10 à 100 000</td>
+</tr>
+<tr>
+<td>Vitesse maximale (km/h)</td>
+<td>Au-delà, il n'accélère plus, en avant comme en arrière, en kilomètres à l'heure.</td>
+<td><code>vitesse_max</code></td>
+<td>Nombre</td>
+<td>80</td>
+<td>de 1 à 500</td>
+</tr>
+<tr>
+<td>Adhérence (1 : route sèche)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Combien les pneus accrochent : 1 sur une route sèche, 0,4 dérape comme sur la neige, 1,5 colle comme une voiture de course.</td>
+<td><code>adherence</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0.1 à 3</td>
+</tr>
+<tr>
+<td>Course de la suspension (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>De combien chaque roue monte et descend, en mètres : 0,3 pour une voiture, 0,6 pour un tout-terrain.</td>
+<td><code>suspension</code></td>
+<td>Nombre</td>
+<td>0.3</td>
+<td>de 0.02 à 2</td>
+</tr>
+<tr>
+<td>Raideur de la suspension<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>1,5 est souple comme une voiture de tous les jours, 3 est ferme comme une voiture de sport ; plus bas, il tangue.</td>
+<td><code>raideur</code></td>
+<td>Nombre</td>
+<td>1.5</td>
+<td>de 0.2 à 10</td>
+</tr>
+<tr>
+<td>Braquage des roues avant (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>De combien les roues avant tournent quand on braque à fond : 30 pour une voiture ; plus, il tourne plus court.</td>
+<td><code>braquage</code></td>
+<td>Nombre</td>
+<td>30</td>
+<td>de 0 à 70</td>
+</tr>
+<tr>
+<td>Force des freins (N·m par roue)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La force des freins de chaque roue. Le frein à main (Sauter : Espace, ou A à la manette) bloque les roues arrière.</td>
+<td><code>freins</code></td>
+<td>Nombre</td>
+<td>1500</td>
+<td>de 0 à 100 000</td>
+</tr>
+<tr>
+<td>Roues motrices<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Les roues que le moteur fait tourner. Toutes : une transmission intégrale, comme un 4 × 4 ; avant : une traction, comme la plupart des voitures de tous les jours ; arrière : une propulsion, comme une voiture de sport ou un camion. Dans une côte, le poids de la voiture passe sur ses roues arrière : une traction y patine plus tôt et monte moins raide qu'une intégrale (22 à 24° contre 40° sur route sèche).</td>
+<td><code>roues_motrices</code></td>
+<td>Choix dans une liste</td>
+<td>Avant : une traction</td>
+<td><code>toutes</code> : Toutes : une transmission intégrale<br><code>avant</code> : Avant : une traction<br><code>arriere</code> : Arrière : une propulsion</td>
+</tr>
+<tr>
+<td>Gamme courte (démultiplication)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le rapport de la boîte de transfert d'un tout-terrain, qui démultiplie tous les autres : 1, sans gamme courte (une voiture ordinaire) ; 2,5 à 2,7 pour un 4 × 4. Le couple aux roues est multiplié d'autant et chaque rapport tient une vitesse divisée d'autant : il monte des pentes plus raides et repart dans une côte, mais change de rapport plus souvent.</td>
+<td><code>gamme_courte</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 1 à 5</td>
+</tr>
+<tr>
+<td>Antipatinage<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Comme sur toute voiture d'aujourd'hui : une roue motrice qui patine est freinée et son couple passe aux roues qui accrochent ; si toutes patinent, le moteur est réduit. À fond, les roues ne tournent plus dans le vide, la voiture démarre et monte les côtes avec toute l'adhérence de ses pneus. Décoché : elle patine à fond, comme une vieille voiture ou pour faire fumer les pneus.</td>
+<td><code>antipatinage</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Poids sur l'avant (%)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>La part de son poids que portent ses roues avant, en pour cent : 60 pour une traction ordinaire (le moteur et la boîte sur l'essieu avant), 50 à 55 pour une propulsion ou un 4 × 4, 40 pour une voiture à moteur arrière. Plus il y a de poids sur les roues motrices, mieux elles accrochent au démarrage et dans les côtes.</td>
+<td><code>poids_avant</code></td>
+<td>Nombre</td>
+<td>60</td>
+<td>de 5 à 95</td>
+</tr>
+<tr>
+<td>Aide à la conduite (1 : arcade)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>1, comme dans un jeu d'arcade : lancé, il braque moins, le volant tourne sans à-coup même au clavier, et il suit la route sans partir en tête-à-queue ni glisser de côté (le frein à main le fait encore déraper). 0 : la physique seule, comme une simulation ; 0,5 entre les deux.</td>
+<td><code>aide</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Profondeur de gué (m, 0 : tirée du modèle)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La hauteur d'eau, en mètres au-dessus du bas des roues, qui noie son moteur : l'eau atteint son entrée d'air, à l'avant (sous la selle d'une moto), le moteur cale et le véhicule ne roule plus par lui-même ; ses freins et sa direction restent, on peut en descendre. Moins profond, il traverse le gué comme sur la route. 0 : 30 % de sa hauteur, mesurée sur son modèle (vers 43 cm pour une berline de 1,45 m). Plus haut pour un tout-terrain fait pour les gués (70 à 90 cm) : donnez-lui aussi sa masse réelle (2 000 à 2 500 kg), sinon il flotte avant que l'eau n'atteigne son moteur (à 1 200 kg, un SUV flotte dès 58 cm d'eau ; à 2 200 kg, vers 85 cm). L'événement vehicule.noye le dit ; game.repair_vehicle(id) fait repartir le moteur.</td>
+<td><code>profondeur_gue</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Le moteur noyé repart hors de l'eau<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Décoché, comme dans le réel : un moteur noyé ne repart pas (l'eau dans ses cylindres casserait ses bielles) ; seul game.repair_vehicle(id) le fait repartir. Coché : il repart de lui-même une fois le véhicule sorti de l'eau, le bas de ses roues au sec.</td>
+<td><code>redemarre_hors_eau</code></td>
+<td>Oui ou non</td>
+<td>non</td>
+<td></td>
+</tr>
+<tr>
+<td>Temps avant de couler (s, 0 : tiré du véhicule)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>En eau profonde, l'air de sa caisse fait flotter la voiture (selon sa masse et le volume de sa caisse, mesuré sur son modèle) ; le courant l'emporte. L'eau entre par le bas et elle coule, puis reste au fond. Ce réglage : les secondes entre son entrée dans l'eau et le moment où elle en est pleine, au fond ; elle s'enfonce à mesure, le nez d'abord et de plus en plus penchée (l'eau entrée remplit d'abord le bas, l'air reste à l'arrière), et passe sous l'eau un peu avant. 0 : tiré du véhicule, l'eau montant dans sa caisse d'environ 1,5 cm par seconde jusqu'à son toit (vers 70 s pour une berline ; dans le réel, 30 s à 2 min à flot, portes fermées, puis 2 à 4 min pour être sous l'eau). Dans un gué moins profond, rien ne change : elle roule, freinée par l'eau.</td>
+<td><code>temps_couler</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 600</td>
+</tr>
+<tr>
+<td>Place du moteur<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Où est son moteur, pour la façon dont elle flotte : le compartiment moteur, ouvert, se remplit d'eau d'emblée et le moteur pèse, alors elle penche de ce côté. La plupart des voitures ont le moteur à l'avant et flottent le nez plus bas.</td>
+<td><code>moteur</code></td>
+<td>Choix dans une liste</td>
+<td>À l'avant : elle coule le nez d'abord</td>
+<td><code>avant</code> : À l'avant : elle coule le nez d'abord<br><code>arriere</code> : À l'arrière : elle coule l'arrière d'abord<br><code>centre</code> : Au milieu ou sous le plancher : elle reste à plat</td>
+</tr>
+<tr>
+<td>Feux<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Les feux de ce véhicule : ses phares, ses feux de position, son stop quand il freine, son feu de recul en marche arrière. « La nuit » : les phares et les positions s'allument d'eux-mêmes à la nuit, comme les lampadaires ; « Toujours » : aussi en plein jour. Le stop et le recul marchent dans les deux cas. Sans conducteur, tout est éteint ; un moteur noyé éteint tout ; un phare perdu dans un choc reste éteint jusqu'à la réparation. Leur place est trouvée sur le modèle (ses rôles, sinon ses matières de feux, sinon sa forme). Le conducteur les allume et les éteint avec la commande « phares » (L, ou R3 à la manette). « Jamais » : aucun feu.</td>
+<td><code>feux</code></td>
+<td>Choix dans une liste</td>
+<td>La nuit</td>
+<td><code>jamais</code> : Jamais<br><code>nuit</code> : La nuit<br><code>toujours</code> : Toujours</td>
+</tr>
+<tr>
+<td>Phares : force<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>1 : des feux de croisement ordinaires. 0,5 : deux fois plus faibles ; 2 : deux fois plus forts.</td>
+<td><code>phares_force</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Phares : portée (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Jusqu'où les phares éclairent la route, en mètres. 60 pour des feux de croisement ; plus loin coûte un peu plus à dessiner.</td>
+<td><code>phares_portee</code></td>
+<td>Nombre</td>
+<td>60</td>
+<td>de 5 à 200</td>
+</tr>
+<tr>
+<td>Phares : ouverture (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La largeur de la nappe de lumière devant le véhicule, en degrés.</td>
+<td><code>phares_ouverture</code></td>
+<td>Nombre</td>
+<td>80</td>
+<td>de 20 à 140</td>
+</tr>
+<tr>
+<td>Phares : teinte<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La couleur de leur lumière : blanc chaud pour des ampoules halogènes, presque blanc pour des diodes, jaune pour une ancienne.</td>
+<td><code>phares_teinte</code></td>
+<td>Couleur</td>
+<td><span class="wm-couleur" style="background:#ffe6cc"></span> <code>#ffe6cc</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Stop : force<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La force des feux de stop, quand le véhicule freine. 1 : ordinaires.</td>
+<td><code>stop_force</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Feux de position : éclat<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>L'éclat du verre des feux de position la nuit (le rouge à l'arrière, allumé avec les phares). 0,21 : un feu qui se lit sous un lampadaire, et un stop qui s'en détache nettement ; plus bas, il se perd dans une rue éclairée ; plus haut, le stop s'en distingue à peine.</td>
+<td><code>position_eclat</code></td>
+<td>Nombre</td>
+<td>0.21</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Stop : éclat du verre<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>L'éclat du verre des feux de stop la nuit, multiplié par « Stop : force ». Gardez-le nettement au-dessus de l'éclat des feux de position : un stop doit se détacher d'un feu de position.</td>
+<td><code>stop_eclat</code></td>
+<td>Nombre</td>
+<td>2.5</td>
+<td>de 0 à 10</td>
+</tr>
+<tr>
+<td>Phares : hauteur (m, 0 : trouvée sur le modèle)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La hauteur des phares au-dessus du bas des roues, en mètres, quand WorldMint les place mal.</td>
+<td><code>phares_hauteur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Phares : écart (m, 0 : trouvé sur le modèle)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La distance entre le milieu des phares de gauche et de droite, en mètres.</td>
+<td><code>phares_ecart</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 4</td>
+</tr>
+<tr>
+<td>Phares : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Avance (ou recule, en négatif) la place des phares, en mètres : quand ils sont dans la tôle ou flottent devant elle.</td>
+<td><code>phares_avance</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Feux arrière : hauteur (m, 0 : trouvée sur le modèle)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La hauteur des feux arrière au-dessus du bas des roues, en mètres, quand WorldMint les place mal.</td>
+<td><code>feux_arriere_hauteur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 5</td>
+</tr>
+<tr>
+<td>Feux arrière : écart (m, 0 : trouvé sur le modèle)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>La distance entre le milieu des feux arrière de gauche et de droite, en mètres.</td>
+<td><code>feux_arriere_ecart</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 4</td>
+</tr>
+<tr>
+<td>Feux arrière : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Avance (ou recule, en négatif) la place des feux arrière, en mètres : quand ils sont dans la tôle ou flottent devant elle.</td>
+<td><code>feux_arriere_avance</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Conducteur visible<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Coché : le personnage du joueur reste à l'écran quand il conduit, assis sur la moto (à califourchon, les mains au guidon, il penche avec elle) ou dans la voiture (à la place du conducteur, les mains au volant). Décoché : il disparaît tant qu'il conduit, comme dans une voiture aux vitres teintées.</td>
+<td><code>conducteur</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Animation du klaxon (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Un geste du personnage du joueur joué une fois sur le haut du corps quand il klaxonne (l'action « klaxonner ») ; ses mains quittent le volant le temps du geste. Vide : une animation dont le nom parle de klaxon (honk, horn, klaxon), si son modèle en a une.</td>
+<td><code>animation_klaxon</code></td>
+<td>Animation du joueur</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Animation de conduite (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre », « Moto : deux roues, l'une derrière l'autre » ou « Bateau : une coque sur l'eau »</em></td>
+<td>Une animation du personnage du joueur, jouée en boucle tant qu'il conduit. Vide : la situation « Au volant » du graphe d'animation (le paramètre driving), sinon une animation dont le nom parle de conduire ou de s'asseoir (drive, ride, sit, seat…), si son modèle en a une ; sinon une pose assise faite à partir de la sienne. Avec un volant trouvé, ses mains sont calées sur la jante.</td>
+<td><code>animation_conduite</code></td>
+<td>Animation du joueur</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Conducteur du bateau<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Bateau : une coque sur l'eau »</em></td>
+<td>Comment le personnage du joueur se montre quand il conduit le bateau. Caché : il disparaît, comme dans une cabine. À califourchon : assis jambes de part et d'autre de la selle, penché vers le guidon, comme sur un jet ski. Assis : comme au volant d'une voiture. La place se mesure sur le modèle ; les réglages « Siège » la déplacent.</td>
+<td><code>pose_conducteur</code></td>
+<td>Choix dans une liste</td>
+<td>Caché</td>
+<td><code>cache</code> : Caché<br><code>califourchon</code> : À califourchon (jet ski)<br><code>assis</code> : Assis (canot, bateau à moteur)</td>
+</tr>
+<tr>
+<td>Animation pour monter (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une animation du personnage du joueur qui monte dans la voiture (ouvrir la portière, entrer, s'asseoir). Il marche d'abord jusqu'à la portière, la joue calée sur la voiture, puis s'assoit à sa place. Vide : une animation dont le nom parle de monter (enter, entering, monter…), si son modèle en a une ; sans animation, il monte d'un coup.</td>
+<td><code>animation_montee</code></td>
+<td>Animation du joueur</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Animation pour descendre (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une animation du personnage du joueur qui sort de la voiture. Il la joue depuis son siège et finit debout à la portière. Vide : une animation dont le nom parle de descendre (exit, getout, descendre…), sinon celle pour monter, jouée à l'envers.</td>
+<td><code>animation_descente</code></td>
+<td>Animation du joueur</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Temps pour monter (s, 0 : celui de l'animation)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Combien de secondes dure l'animation pour monter : moins, il monte plus vite. 0 : la durée de l'animation elle-même.</td>
+<td><code>montee_duree</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 20</td>
+</tr>
+<tr>
+<td>Temps pour descendre (s, 0 : celui de l'animation)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Combien de secondes dure l'animation pour descendre. 0 : la durée de l'animation elle-même.</td>
+<td><code>descente_duree</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de 0 à 20</td>
+</tr>
+<tr>
+<td>Point de montée : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le point de montée est mesuré sur la voiture : à la portière, du côté du siège du conducteur, juste hors de la caisse. Ceci l'avance (ou le recule, en négatif), en mètres : quand le personnage entre trop en avant ou trop en arrière de la portière.</td>
+<td><code>montee_avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Point de montée : vers l'extérieur (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Éloigne (ou rapproche, en négatif) le point de montée de la voiture, en mètres : quand le personnage traverse la portière en entrant, ou en reste trop loin.</td>
+<td><code>montee_cote</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 5</td>
+</tr>
+<tr>
+<td>Tour de la voiture : marge (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Parti de l'autre côté, le personnage fait le tour de la voiture par le plus court (l'avant ou l'arrière) pour aller à la portière, à cette distance de la caisse, en mètres. Il ne renonce que si la portière est hors d'atteinte (un mur, un autre véhicule) : l'événement vehicule.montee_impossible le dit.</td>
+<td><code>montee_marge</code></td>
+<td>Nombre</td>
+<td>0.3</td>
+<td>de 0 à 3</td>
+</tr>
+<tr>
+<td>Mains sur le volant<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Coché (par défaut) : assis, le conducteur pose les mains sur le volant et les pieds sur les pédales ; ses mains suivent le volant quand il braque. Seulement si le volant est trouvé : l'objet « Volant », ou un anneau mesuré dans le modèle de la caisse ; sinon, comme décoché : la pose assise sans volant.</td>
+<td><code>mains_au_volant</code></td>
+<td>Oui ou non</td>
+<td>oui</td>
+<td></td>
+</tr>
+<tr>
+<td>Volant (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>L'objet rangé dans la voiture qui est son volant, si le modèle l'a à part : son milieu, son axe et son rayon se mesurent sur ses bornes, et il tourne quand on braque. Sans objet : le volant est cherché dans le modèle de la caisse (un anneau devant la poitrine du conducteur) ; introuvable, le conducteur garde la pose assise sans volant. Réglable ci-dessous.</td>
+<td><code>volant</code></td>
+<td>Objet de la scène</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Volant : tour à fond (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>De combien le volant tourne, braqué à fond : 90 pour un quart de tour. Les mains le suivent.</td>
+<td><code>volant_angle</code></td>
+<td>Nombre</td>
+<td>90</td>
+<td>de 0 à 540</td>
+</tr>
+<tr>
+<td>Volant : place des mains (degrés du haut)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Où les mains se posent sur le volant, en degrés depuis son haut : 60 pour « dix heures dix », 90 pour « neuf heures et quart ».</td>
+<td><code>volant_mains</code></td>
+<td>Nombre</td>
+<td>60</td>
+<td>de 0 à 120</td>
+</tr>
+<tr>
+<td>Volant : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Avance (ou recule, en négatif) le volant, en mètres : quand les bras sont trop tendus ou trop pliés.</td>
+<td><code>volant_avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -1 à 1</td>
+</tr>
+<tr>
+<td>Volant : vers le haut (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Monte (ou descend, en négatif) le volant, en mètres.</td>
+<td><code>volant_hauteur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -1 à 1</td>
+</tr>
+<tr>
+<td>Volant : vers la droite (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Décale le volant vers la droite (ou la gauche, en négatif), en mètres.</td>
+<td><code>volant_cote</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -1 à 1</td>
+</tr>
+<tr>
+<td>Pédales : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Les pieds se posent sur le plancher, sous le volant. Ceci les avance (ou les recule, en négatif), en mètres.</td>
+<td><code>pedales_avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -1 à 1</td>
+</tr>
+<tr>
+<td>Portière du conducteur (facultatif)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>L'objet rangé dans la voiture qui est la portière du conducteur, si le modèle l'a à part. Elle s'ouvre autour de sa charnière, mesurée sur ses bornes (son bord avant, côté extérieur), pendant les animations pour monter et descendre. Vide, sur un modèle exporté par l'atelier de véhicules : sa portière du conducteur (door_front_left), détachée de la caisse, qui s'ouvre sur sa vraie charnière dans ses limites. Aucune ailleurs : le personnage entre par la portière fermée.</td>
+<td><code>portiere</code></td>
+<td>Objet de la scène</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Portière : angle d'ouverture (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>De combien la portière s'ouvre : 65 pour une voiture ordinaire.</td>
+<td><code>portiere_angle</code></td>
+<td>Nombre</td>
+<td>65</td>
+<td>de 5 à 120</td>
+</tr>
+<tr>
+<td>Portière ouverte à (part de la montée)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>À quel moment de l'animation pour monter la portière est grande ouverte : 0,25 au quart. Elle s'ouvre doucement jusque-là.</td>
+<td><code>portiere_ouverte_montee</code></td>
+<td>Nombre</td>
+<td>0.25</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Portière refermée à partir de (part de la montée)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>À partir de quel moment de l'animation pour monter la portière se referme ; elle est fermée à la fin.</td>
+<td><code>portiere_fermee_montee</code></td>
+<td>Nombre</td>
+<td>0.85</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Portière ouverte à (part de la descente)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>À quel moment de l'animation pour descendre la portière est grande ouverte.</td>
+<td><code>portiere_ouverte_descente</code></td>
+<td>Nombre</td>
+<td>0.15</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Portière refermée à partir de (part de la descente)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>À partir de quel moment de l'animation pour descendre la portière se referme ; elle est fermée à la fin.</td>
+<td><code>portiere_fermee_descente</code></td>
+<td>Nombre</td>
+<td>0.8</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Dossier penché au plus (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Quand le toit est bas, le dossier du conducteur penche en arrière juste ce qu'il faut pour que sa tête passe dessous, ses pieds restant sur le plancher, jusqu'à cet angle : 30 ordinaire, 0 toujours droit.</td>
+<td><code>siege_dossier_max</code></td>
+<td>Nombre</td>
+<td>30</td>
+<td>de 0 à 60</td>
+</tr>
+<tr>
+<td>Siège calé sur le volant : au plus (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Sur un modèle dont le volant a des prises (atelier de véhicules), le siège avance ou recule jusqu'à ce que les mains de l'animation de conduite tombent sur elles, de cette longueur au plus, en mètres, et seulement tant que la tête reste sous le toit. 0 : il ne bouge pas.</td>
+<td><code>siege_avance_max</code></td>
+<td>Nombre</td>
+<td>0.15</td>
+<td>de 0 à 0.5</td>
+</tr>
+<tr>
+<td>Siège : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre », « Moto : deux roues, l'une derrière l'autre » ou « Bateau : une coque sur l'eau »</em></td>
+<td>Avance (ou recule, en négatif) le conducteur, en mètres, depuis la place mesurée sur le modèle : la selle d'une moto, la place du conducteur d'une voiture.</td>
+<td><code>siege_avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Siège : vers le haut (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre », « Moto : deux roues, l'une derrière l'autre » ou « Bateau : une coque sur l'eau »</em></td>
+<td>Monte (ou descend, en négatif) le conducteur, en mètres : quand il s'enfonce dans la selle ou flotte au-dessus.</td>
+<td><code>siege_hauteur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Siège : vers la droite (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre », « Moto : deux roues, l'une derrière l'autre » ou « Bateau : une coque sur l'eau »</em></td>
+<td>Décale le conducteur vers la droite (ou vers la gauche, en négatif), en mètres : le volant d'une voiture anglaise est à droite.</td>
+<td><code>siege_cote</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Places de passager<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Combien de personnages (un compagnon, un passager d'un script) peuvent s'asseoir dans la voiture en plus du conducteur : la première place à sa droite, les suivantes à l'arrière, de droite à gauche. Un passager n'est montré assis que si son modèle a une animation assise ; sinon il voyage caché. 0 : aucun ne se montre. Une moto a une seule place, derrière le conducteur.</td>
+<td><code>passagers</code></td>
+<td>Nombre</td>
+<td>3</td>
+<td>de 0 à 16</td>
+</tr>
+<tr>
+<td>Passagers : vers l'avant (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Avance (ou recule, en négatif) les places des passagers, en mètres, depuis celles mesurées sur le modèle : à côté du conducteur et à l'arrière d'une voiture, derrière lui sur une moto.</td>
+<td><code>passager_avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Passagers : vers le haut (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Monte (ou descend, en négatif) les passagers, en mètres : quand ils s'enfoncent dans le siège ou flottent au-dessus.</td>
+<td><code>passager_hauteur</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Passagers : vers la droite (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre » ou « Moto : deux roues, l'une derrière l'autre »</em></td>
+<td>Décale les places des passagers vers la droite (ou vers la gauche, en négatif), en mètres.</td>
+<td><code>passager_cote</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -3 à 3</td>
+</tr>
+<tr>
+<td>Poussée du moteur (N)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Bateau : une coque sur l'eau »</em></td>
+<td>La force du moteur, en newtons : elle fait accélérer. 4 000 pour un canot à moteur de 1 200 kg, 800 pour une barque, 40 000 pour un bateau de pêche. Le moteur ne pousse que dans l'eau.</td>
+<td><code>poussee</code></td>
+<td>Nombre</td>
+<td>4000</td>
+<td>de 1 à 1 000 000</td>
+</tr>
+<tr>
+<td>Virage, barre à fond (degrés par seconde)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Bateau : une coque sur l'eau »</em></td>
+<td>De combien le bateau tourne en une seconde, barre à fond, une fois lancé : 40 pour un canot, 15 pour un gros bateau. Le gouvernail tourne d'autant mieux que le bateau avance.</td>
+<td><code>virage</code></td>
+<td>Nombre</td>
+<td>40</td>
+<td>de 0 à 180</td>
+</tr>
+<tr>
+<td>Emplacements (vide : trouvés sur la voiture)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Là où l'on monte une autre pièce. Vide : ceux que WorldMint trouve, les pièces de la casse (pare-chocs, capot, coffre, portières, rétroviseurs, calandre, feux), qui se remplacent, et les places mesurées sur la forme de la voiture (aileron sur le plateau du coffre, bas de caisse, passages de roue, toit, jantes, sièges, volant), où une pièce se pose. Les rôles du fichier priment sur la forme. Changer une ligne recopie la liste : elle devient la vôtre, et prime sur tout. Quand la voiture est choisie, la vue dessine la boîte de chaque emplacement ; un clic sur une boîte ouvre sa ligne.</td>
+<td><code>emplacements</code></td>
+<td>Liste de « Emplacement »</td>
+<td>(vide)</td>
+<td>une ligne par « Emplacement » : <a href="#champs-emplacements">ses champs</a></td>
+</tr>
+<tr>
+<td>Bas de caisse : hauteur de la bande (% de la caisse)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Sans portière trouvée, aucune couture ne marque le bas des portières : la bande du bas de caisse monte de ce pourcentage de la hauteur de la caisse. 12 ordinaire (12 cm sur une berline).</td>
+<td><code>tuning_bas_de_caisse</code></td>
+<td>Nombre</td>
+<td>12</td>
+<td>de 1 à 60</td>
+</tr>
+<tr>
+<td>Bas de caisse : cherché dans le bas de la caisse (%)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>La tôle du flanc entre les passages de roue se cherche dans ce pourcentage le plus bas de la hauteur de la caisse.</td>
+<td><code>tuning_bas_zone</code></td>
+<td>Nombre</td>
+<td>30</td>
+<td>de 5 à 80</td>
+</tr>
+<tr>
+<td>Bas de caisse : pente du flanc (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une face est du flanc si elle est à moins de ces degrés de la verticale.</td>
+<td><code>tuning_flanc</code></td>
+<td>Nombre</td>
+<td>37</td>
+<td>de 1 à 89</td>
+</tr>
+<tr>
+<td>Passages de roue : marge (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>L'espace laissé autour de chaque roue, en mètres : le bas de caisse s'arrête là, et l'élargisseur le couvre.</td>
+<td><code>tuning_marge_roue</code></td>
+<td>Nombre</td>
+<td>0.08</td>
+<td>de 0 à 1</td>
+</tr>
+<tr>
+<td>Toit : cherché dans le haut de la caisse (%)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le toit est la plus grande tôle tournée vers le haut dans ce pourcentage le plus haut de la caisse ; pas la plus haute : une rampe de lumières ou une enseigne posée dessus n'est pas le toit.</td>
+<td><code>tuning_toit</code></td>
+<td>Nombre</td>
+<td>25</td>
+<td>de 1 à 80</td>
+</tr>
+<tr>
+<td>Toit : pente (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une face est du toit si elle est à moins de ces degrés de l'horizontale.</td>
+<td><code>tuning_pente_toit</code></td>
+<td>Nombre</td>
+<td>26</td>
+<td>de 1 à 89</td>
+</tr>
+<tr>
+<td>Toit : tranches comparées (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>La tôle tournée vers le haut se compare par tranches de cette hauteur, en mètres : la plus grande est le toit.</td>
+<td><code>tuning_tranche_toit</code></td>
+<td>Nombre</td>
+<td>0.04</td>
+<td>de 0.005 à 1</td>
+</tr>
+<tr>
+<td>Aileron : cherché à l'arrière (% de la longueur)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le plateau du coffre, où se pose l'aileron, se cherche dans ce pourcentage arrière de la longueur, au-dessus de la mi-hauteur.</td>
+<td><code>tuning_coffre</code></td>
+<td>Nombre</td>
+<td>17</td>
+<td>de 1 à 60</td>
+</tr>
+<tr>
+<td>Aileron : pente du plateau (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une face est du plateau du coffre si elle est à moins de ces degrés de l'horizontale.</td>
+<td><code>tuning_pente_coffre</code></td>
+<td>Nombre</td>
+<td>32</td>
+<td>de 1 à 89</td>
+</tr>
+<tr>
+<td>Pose : largeur prise (%)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une pièce posée (aileron, bas de caisse, barres de toit) prend cette part de la largeur de sa place, centrée.</td>
+<td><code>tuning_largeur</code></td>
+<td>Nombre</td>
+<td>96</td>
+<td>de 10 à 150</td>
+</tr>
+<tr>
+<td>Pose : tôle qui porte (degrés)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une pièce posée avance sur sa place jusqu'à ce que tout son dessous repose sur une tôle à moins de ces degrés de la pente de la place, pas sur son bord arrondi.</td>
+<td><code>tuning_pente_plateau</code></td>
+<td>Nombre</td>
+<td>15</td>
+<td>de 1 à 89</td>
+</tr>
+<tr>
+<td>Pose : lissage de la pièce qui épouse (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le dessous d'une pièce qui épouse la tôle suit sa forme lissée sur cette distance : une pièce moulée suit le galbe, pas les plis d'un modèle simple.</td>
+<td><code>tuning_lissage</code></td>
+<td>Nombre</td>
+<td>0.1</td>
+<td>de 0 à 2</td>
+</tr>
+<tr>
+<td>Pose : pièce mince (% de sa largeur)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une pièce moins haute que cette part de sa largeur (un becquet, un bas de caisse) épouse la tôle en entier ; une plus haute (un aileron sur pieds), par ses pieds seulement.</td>
+<td><code>tuning_mince</code></td>
+<td>Nombre</td>
+<td>12</td>
+<td>de 1 à 100</td>
+</tr>
+<tr>
+<td>Pose : face d'une jante (rapport)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Le côté d'une jante qui va au dehors : celui qui a au moins ce rapport de surface tournée vers lui, au-dedans du pneu, sur l'autre.</td>
+<td><code>tuning_face_jante</code></td>
+<td>Nombre</td>
+<td>1.5</td>
+<td>de 1 à 10</td>
+</tr>
+<tr>
+<td>Pose : déport d'une jante (% de sa demi-largeur)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Si les deux côtés se ressemblent, la face est le côté vers lequel les branches et le moyeu sont décalés d'au moins cette part ; sinon Propriétés prévient, et la correction la retourne.</td>
+<td><code>tuning_deport_jante</code></td>
+<td>Nombre</td>
+<td>15</td>
+<td>de 0 à 100</td>
+</tr>
+<tr>
+<td>Pose : écart de taille d'une pièce qui remplace (%)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une pièce qui remplace prend les bornes de celle d'origine, mais ne s'étire pas de plus de cette part par axe ; au-delà, le créateur est prévenu.</td>
+<td><code>tuning_ecart_taille</code></td>
+<td>Nombre</td>
+<td>10</td>
+<td>de 0 à 100</td>
+</tr>
+<tr>
+<td>Dépassement qui compte dans les chocs (m)<br><em>affiché seulement si <strong>Sorte de véhicule</strong> est « Voiture : des roues sur la terre »</em></td>
+<td>Une pièce qui remplace (un pare-chocs plus long) agrandit la forme que la voiture heurte seulement si elle dépasse l'ancienne de plus que ceci. Les pièces posées, les jantes et l'intérieur ne l'agrandissent jamais.</td>
+<td><code>tuning_depassement</code></td>
+<td>Nombre</td>
+<td>0.02</td>
+<td>de 0 à 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="champs-roues">Les champs de chaque « Roue »<a class="headerlink" href="#champs-roues" title="Permanent link">&para;</a></h3>
+<p>Dans les <strong>Propriétés</strong>, chaque « Roue » a son cadre, numéroté ; <strong>Ajouter : Roue</strong> en ajoute un, la croix le retire. Un champ n'apparaît que lorsqu'il sert : sous son nom, le tableau dit quand.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce qu'il fait</th>
+<th>Nom dans le code</th>
+<th>Type</th>
+<th>Par défaut</th>
+<th>Limites ou choix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roue</td>
+<td>Un objet rangé dans le véhicule, qui tourne comme une roue.</td>
+<td><code>objet</code></td>
+<td>Objet de la scène</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="champs-emplacements">Les champs de chaque « Emplacement »<a class="headerlink" href="#champs-emplacements" title="Permanent link">&para;</a></h3>
+<p>Dans les <strong>Propriétés</strong>, chaque « Emplacement » a son cadre, numéroté ; <strong>Ajouter : Emplacement</strong> en ajoute un, la croix le retire. Un champ n'apparaît que lorsqu'il sert : sous son nom, le tableau dit quand.</p>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce qu'il fait</th>
+<th>Nom dans le code</th>
+<th>Type</th>
+<th>Par défaut</th>
+<th>Limites ou choix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom</td>
+<td>Le nom de l'emplacement, qui le désigne aux scripts et à l'agent (bumper_front, spoiler, wheels...). Celui d'un emplacement trouvé est celui de sa pièce ou de sa place.</td>
+<td><code>nom</code></td>
+<td>Texte</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pièce ou place</td>
+<td>La pièce de la voiture qu'il remplace (bumper_front, bumper_rear, hood, trunk, door_front_left, mirror_right, lamp_front_left...) ou la place mesurée sur sa forme où il se pose : spoiler (le plateau du coffre), side_skirts (le bas de caisse), wheel_arches (les passages de roue), roof (le toit), wheels (les quatre moyeux), seats (les sièges), steering_wheel (le volant). Vide : celle de son nom.</td>
+<td><code>piece</code></td>
+<td>Texte</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Modèles</td>
+<td>Les modèles qui peuvent se monter ici, séparés par des virgules : des fichiers du projet ou des objets de la scène. La pièce d'origine reste toujours au choix.</td>
+<td><code>modeles</code></td>
+<td>Texte</td>
+<td>(vide)</td>
+<td></td>
+</tr>
+<tr>
+<td>Monté au départ</td>
+<td>Le modèle monté quand la partie commence : l'un de la liste, ou « origine » pour la pièce d'origine.</td>
+<td><code>monte</code></td>
+<td>Texte</td>
+<td><code>origine</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Pose</td>
+<td>Comment la pièce trouve sa place : auto (ses ancrages s'il en a, sinon la même origine que la voiture si la mesure le confirme, sinon mesurée), même origine (un kit fait pour cette voiture), mesurée (alignée sur la place par sa forme), ancrages (les points d'ancrage de son fichier).</td>
+<td><code>pose</code></td>
+<td>Choix dans une liste</td>
+<td>Auto</td>
+<td><code>auto</code> : Auto<br><code>meme_origine</code> : Même origine que la voiture<br><code>mesuree</code> : Mesurée sur sa forme<br><code>ancrage</code> : Ses ancrages</td>
+</tr>
+<tr>
+<td>Épouse la tôle</td>
+<td>Si la pièce se plie pour coller à la tôle qui la porte, sans jour ni rien qui passe dessous : auto (selon sa sorte), toute la pièce, ses pieds seulement (un aileron sur pieds), non (elle reste rigide).</td>
+<td><code>epouse</code></td>
+<td>Choix dans une liste</td>
+<td>Auto</td>
+<td><code>auto</code> : Auto<br><code>toute</code> : Toute la pièce<br><code>pieds</code> : Ses pieds<br><code>non</code> : Non, rigide</td>
+</tr>
+<tr>
+<td>Correction : vers l'avant (m)</td>
+<td>Avance (ou recule, en négatif) l'emplacement, en mètres, depuis la place trouvée.</td>
+<td><code>avant</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Correction : vers le haut (m)</td>
+<td>Monte (ou descend, en négatif) l'emplacement, en mètres.</td>
+<td><code>haut</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Correction : vers la droite (m)</td>
+<td>Décale l'emplacement vers la droite (ou vers la gauche, en négatif), en mètres.</td>
+<td><code>cote</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -5 à 5</td>
+</tr>
+<tr>
+<td>Correction : tour (degrés)</td>
+<td>Tourne l'emplacement autour de la verticale, en degrés.</td>
+<td><code>tour</code></td>
+<td>Nombre</td>
+<td>0</td>
+<td>de -180 à 180</td>
+</tr>
+<tr>
+<td>Correction : taille</td>
+<td>Grandit (plus de 1) ou rapetisse (moins de 1) l'emplacement autour de son milieu.</td>
+<td><code>taille</code></td>
+<td>Nombre</td>
+<td>1</td>
+<td>de 0.1 à 10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="commandes-ajoutees-au-jeu">Commandes ajoutées au jeu<a class="headerlink" href="#commandes-ajoutees-au-jeu" title="Permanent link">&para;</a></h2>
+<p>Elles apparaissent dans le panneau <strong>Commandes du jeu</strong> (mode Développeur), où l'on peut changer leur touche.</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Nom pour les scripts</th>
+<th>Touche</th>
+<th>Manette</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allumer ou éteindre les phares</td>
+<td><code>phares</code></td>
+<td>L</td>
+<td>R3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evenements">Événements<a class="headerlink" href="#evenements" title="Permanent link">&para;</a></h2>
+<p>Les descriptions viennent du code et sont en anglais, la langue de travail de l'agent.</p>
+<h3 id="ce-quil-annonce">Ce qu'il annonce<a class="headerlink" href="#ce-quil-annonce" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Champs</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../events/#vehiculemonte"><code>vehicule.monte</code></a></td>
+<td><code>cible</code> (id), <code>qui</code> (id), <code>joueur</code> (id?)</td>
+<td>A player got into a vehicle (an object carrying the vehicule system) and now drives it: qui and joueur are their character (the host's, or a guest's). Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculedescendu"><code>vehicule.descendu</code></a></td>
+<td><code>cible</code> (id), <code>qui</code> (id), <code>joueur</code> (id?)</td>
+<td>A player got out of a vehicle. Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculetombe"><code>vehicule.tombe</code></a></td>
+<td><code>cible</code> (id), <code>qui</code> (id?)</td>
+<td>A motorbike fell over on its side (a crash, a turn too tight, a push). Its rider, if any, is thrown off. Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculechoc"><code>vehicule.choc</code></a></td>
+<td><code>cible</code> (id), <code>enfoncement</code> (number), <code>pieces</code> (list), <code>pendent</code> (list), <code>vitres</code> (number)</td>
+<td>A car was hit (a crash, or game.damage_vehicle): its sheet metal dented where it was hit. enfoncement: its deepest dent so far, in meters; pieces: the parts that fell off at this hit (bumper_front, hood, door_front_left...); pendent: the parts that now hang by one side; vitres: how many windows and lights cracked or shattered at this hit. Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculenoye"><code>vehicule.noye</code></a></td>
+<td><code>cible</code> (id), <code>qui</code> (id?)</td>
+<td>A car or motorbike drove into water deeper than its wading depth (setting profondeur_gue, or 30% of its height measured on its model): the water reached its air intake and its engine drowned. It no longer moves by itself (brakes and steering still work, its rider can get out) until game.repair_vehicle(id), or until it is out of the water if redemarre_hors_eau is checked. Announced once per drowning, by the engine; qui: its rider, if any. A boat never drowns.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculeheurt"><code>vehicule.heurt</code></a></td>
+<td><code>cible</code> (id), <code>energie</code> (number), <code>vitesse</code> (number), <code>point</code> (vector), <code>objet</code> (id?), <code>piece</code> (text?)</td>
+<td>The body of a vehicle knocked into something (a wall, a post, another car, the ground when it lands on its roof), from the lightest bump to a crash: each new contact of its body, the strongest per thing hit and step; its wheels are not in it. energie: what the knock spends, in joules (half the reduced mass times the approach speed squared, less its bounce); vitesse: the approach speed in m/s; point: where; objet: what it hit (an object, another vehicle, the biome or water on the terrain), if known; piece: the part of its damage nearest the point (bumper_front, door_front_left...), if its model has parts. For crash sounds, light, medium or heavy by its energy. Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculerapport"><code>vehicule.rapport</code></a></td>
+<td><code>cible</code> (id), <code>rapport</code> (number), <code>avant</code> (number), <code>regime</code> (number)</td>
+<td>The gearbox of a car or motorbike changed gear (automatic): rapport: the gear now (-1 reverse, 0 neutral, 1 and up), avant: the one before, regime: the engine rpm at that step. For engine sounds. Announced by the engine.</td>
+</tr>
+<tr>
+<td><a href="../../events/#vehiculepiece"><code>vehicule.piece</code></a></td>
+<td><code>cible</code> (id), <code>emplacement</code> (text), <code>avant</code> (text), <code>apres</code> (text), <code>demande</code> (text?), <code>raison</code> (text?)</td>
+<td>A part of a car was swapped during the game (game.fit_vehicle_part): emplacement is the slot, avant and apres the models before and after ("origine": the car's own part). Announced when the new part is on the car. If its file could not be read or fitted, avant and apres are the same, demande is the model asked for and raison says why. Not announced for the parts mounted at the start. Announced by the engine.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="points-quun-script-peut-remplacer-gameoverride">Points qu'un script peut remplacer (game.override)<a class="headerlink" href="#points-quun-script-peut-remplacer-gameoverride" title="Permanent link">&para;</a></h2>
+<p>Les descriptions viennent du code et sont en anglais, la langue de travail de l'agent.</p>
+<ul>
+<li><code>vehicule.echange</code> : function(default, cible, emplacement, modele) -&gt; true, or false and why (string). Called when a script asks for another part (game.fit_vehicle_part), before anything is read: modele is a file of the slot's list, or "origine". The default returns true. To ask a price, a level or a garage before a part is mounted.</li>
+</ul>
+<h2 id="ce-que-lagent-sait-de-ce-systeme">Ce que l'agent sait de ce système<a class="headerlink" href="#ce-que-lagent-sait-de-ce-systeme" title="Permanent link">&para;</a></h2>
+<p>Le texte que l'agent lit avant de se servir de ce système (en anglais, la langue de travail de l'agent).</p>
+<h3 id="vehicle-vehicule">Vehicle (<code>vehicule</code>)<a class="headerlink" href="#vehicle-vehicule" title="Permanent link">&para;</a></h3>
+<p>Turns a model into a car, a motorbike or a boat the player drives: wheels with suspension, engine, brakes and steering. The engine runs it, without a script. The player gets in and out with the <code>interact</code> control (E, Y on a gamepad) next to it, drives with the movement controls (forward and back accelerate or brake then reverse, left and right steer), <code>jump</code> is the hand brake; the camera follows behind it.</p>
+<ul>
+<li><code>systems_attach</code> it on the car object itself (or on the folder that holds the body and the wheels), placed on the ground, not on each part.</li>
+<li>Wheels: the car's children (any depth) whose name contains <code>roue</code>, <code>wheel</code>, <code>tire</code>, <code>tyre</code> or <code>pneu</code> are found by themselves; otherwise list them in <code>roues</code> (<code>[{"objet": "&lt;wheel id&gt;"}, ...]</code>). Their size and place come from their models. Never assume a pack's names: look at the children (<code>entities_list</code>) and list them if their names say nothing.</li>
+<li>A model made in one piece (no wheel among its children): with « roues_du_modele » on (the default), the engine looks for the wheels inside the model itself, the round pieces at its bottom seen from the side; in the game they come off the body and turn like real wheels. The editor circles them when the vehicle is selected. When none is found (the wheels are welded to the body), invisible wheels carry it: four at a car's corners, two in the middle of a motorbike, and the model's own wheels do not turn.</li>
+<li><code>avant</code>: which side of the model is the front (<code>+z</code> most models, <code>-z</code>, <code>+x</code>, <code>-x</code>): the wheels on that side steer. Check it in a screenshot: an arrow shows it when the vehicle is selected.</li>
+<li>Per object: <code>masse</code> (kg, car 1200, kart 150, motorbike 200), <code>puissance</code> (engine torque N·m: ordinary sedan 250, the default; city car, kart or motorbike 150; 4×4 or sports car 500; truck 3000), <code>vitesse_max</code> (km/h), <code>adherence</code> (1 dry road, 0.4 snow), <code>suspension</code> (travel in m), <code>raideur</code> (1.5 soft, 3 firm), <code>braquage</code> (degrees), <code>freins</code> (N·m per wheel: car 1500, 4×4 of 2.5 t 3000). Drivetrain of a car: <code>roues_motrices</code> (<code>avant</code> front-wheel drive, the default, most everyday cars; <code>toutes</code> all-wheel drive; <code>arriere</code> rear-wheel drive), <code>gamme_courte</code> (low-range ratio: 1 none, 2.5 to 2.7 for a 4×4: multiplies the torque at the wheels), <code>antipatinage</code> (traction control, on by default: a spinning driven wheel is braked, its torque goes to the wheels that grip), <code>poids_avant</code> (% of the weight on the front wheels: 60 front-wheel drive, the default; 50 to 55 rear-wheel drive or 4×4). On a dry road the default car climbs 22 to 24°, a 4×4 in low range about 40°. Game-wide: <code>distance</code> to get in.</li>
+<li>A motorbike: set « sorte » to « moto ». Two wheels one behind the other (found or listed like a car's, the front one steers, the rear one drives). It stands upright by itself, parked or ridden, and leans into turns. Per object: « inclinaison » (the most it leans in a turn, degrees: 45 road bike, 55 racing, 25 scooter), « equilibre » (how hard it straightens, 1 ordinary), « maniabilite » (how fast the handlebars turn, 1 ordinary), « choc » (a sideways hit faster than this, in m/s, unbalances it for a moment: 4 ordinary, 0 never), « chute » (can fall over, on by default). Knocked over (a crash, a hard hit), it falls on its side and its rider is thrown off (a rider with the <code>chiffon</code> system falls limp); getting back on with <code>interact</code> or <code>game.drive</code> sets it upright. Set « masse » and « puissance » for a bike: the defaults are a car's.</li>
+<li>Driving feel: « aide » (driving assist, 0 to 1, default 1) makes a car or a motorbike arcade-friendly, easy to drive fast with a keyboard or a pad: it steers less at speed (full lock standing, a third at 80 km/h), the steering moves smoothly even on the keyboard, and the vehicle follows where its wheels point, within its grip, instead of spinning out or sliding sideways (the hand brake still drifts). 0 is physics alone, like a simulation. When the user says a vehicle is hard to drive, check « aide » is 1 before touching anything else; a car that turns too little at speed: raise « braquage »; a motorbike that leans too little: raise « inclinaison ».</li>
+<li>The driver stays visible (« conducteur », on by default): seated astride the motorbike, hands on the handlebars, leaning with it, or in the car's driver seat (left side), hands on the wheel, seen through the windows. The seat is measured on the model (a motorbike: the top of the model between the wheels; a car: driver side, a bit over a third of its height); « siege_avant », « siege_hauteur », « siege_cote » (meters) move it when the rider sinks into the saddle or floats above it: check a screenshot while driving. « animation_conduite »: a clip of the player's character looped while driving; empty, a clip whose name says drive, ride, sit or seat is used if the model has one (read <code>animation_clips</code>), otherwise a seated pose is made from the character's own. « conducteur » off hides the driver while driving (tinted windows). A boat's driver is hidden unless « pose_conducteur » says otherwise: « califourchon » (astride, for a jet ski or a small boat with a saddle) or « assis » (seated, a motorboat at the wheel); the seat is measured on the hull the same way and « siege_* » move it.</li>
+<li>Getting in and out of a car (WM-110): when the player's character has a getting-in clip (« animation_montee », or a clip named enter/entering/monter), <code>interact</code> makes them walk to the getting-in spot, turn, play the clip lined up on the car by its root motion, then sit; getting out plays « animation_descente » (or a clip named exit/getout/descendre, otherwise the getting-in clip backwards) from the seat to the spot. The spot is measured on the car: the driver's seat side, level with the seat, just outside the body; « montee_avant » and « montee_cote » (meters, outwards) move it, « montee_duree » and « descente_duree » (seconds, 0: the clip's own) set the timing. The clip never fits a car exactly: the gap is caught up smoothly during the gesture so it ends on the seat; <code>game_run</code>'s <code>vehicles</code> reports « boardings » and « boarding_warp_m » (how far the last gesture had to be pulled): above about 0.3 m, move the spot with « montee_avant » / « montee_cote » and check a screenshot (no body through the door). A separate driver's door (« portiere »: the door object inside the car, when the model has one apart) swings open around its hinge, measured on its bounds (front edge, outer side), by « portiere_angle » degrees, fully open at « portiere_ouverte_montee » / « portiere_ouverte_descente » and closing from « portiere_fermee_montee » / « portiere_fermee_descente » (shares of each gesture, 0 to 1); <code>vehicles</code> reports « door » (« none »: the character goes through the closed door). The seat is set under the roof measured right above it, the feet on the floor under it; when the roof is too low, the seat back reclines just enough, up to « siege_dossier_max » degrees (<code>vehicles</code>: « seat_m », « roof_at_seat_m », « floor_at_seat_m », « driver_recline_deg »). Without a clip, getting in and out is instant as before. <code>game.drive</code> and <code>game.leave_vehicle</code> stay instant. The character walks round the car the shortest way (front or back) when starting from the other side, « montee_marge » meters from the body (<code>vehicles</code>: « boarding_route » direct/avant/arriere); when the door is really out of reach (a wall, another vehicle) they give up and the engine emits <code>vehicule.montee_impossible</code> {cible, qui, raison} (<code>vehicles</code>: « boarding_refused »). With « mains_au_volant » ticked (the default), seated, the driver's hands rest on the steering wheel and the feet on the pedals by inverse kinematics: the wheel object (« volant », a part of the car) is measured on its bounds (middle, axis = thinnest side, radius) and turns with the steering by « volant_angle » degrees at full lock, the hands following it; without one, a ring of 24 to 50 cm is searched for in the body mesh in front of the driver's chest (<code>vehicles</code>: « steering_wheel » in_body, « wheel_center_m », « wheel_radius_m »); when no wheel is found (« steering_wheel » not_found, « wheel_search »: why), the driver keeps the seated pose without a wheel, no hands on nothing; the hands take the rim like the other hand on a rifle's handguard (palm round the rim, thumb along it, fingers closed when the skeleton has fingers) and slide along it at full lock instead of crossing over; « volant_avant », « volant_hauteur », « volant_cote », « volant_mains » (degrees from the top) and « pedales_avant » adjust it; unticked (« steering_wheel » none) keeps the seated pose without a wheel. With a driving clip (the « drive » situation of the animation graph on the driving parameter, « animation_conduite », or a clip named drive/driving), the driver plays it and, when a wheel is found, only their hands are moved from where the clip puts them onto the rim (<code>vehicles</code>: « hands_moved_cm »), turning with it; the clip's fingers are kept; without a wheel found, the clip alone. Getting out uses a clip named exit/exiting (Exiting Car) when there is one. The « klaxonner » action plays the horn gesture once on the upper body (« animation_klaxon », or a clip named honk/horn/klaxon), the hands leaving the wheel meanwhile, and emits <code>vehicule.klaxon</code> {cible, qui} (<code>vehicles</code>: « honks »). <code>vehicles</code> reports « steering_wheel » (the object, model_role, in_body, not_found, none), « hands_to_wheel_cm », « feet_to_floor_cm » and « wheel_turn_deg ». A model exported by the vehicle workshop (WM-129) carries roles on its glTF nodes (extras « wm_role »): WorldMint reads them with no setting — the driver's door (door_front_left, or the role named by « portiere ») is detached from the body and swings on its hinge's own axis (wm_axis) within its limits (wm_min/max_angle_rad), the steering wheel (steering_wheel: wm_axis, wm_rim_radius, wm_rim_thickness) and its grips (grip_left, grip_right) place the driver's palms, measured on the character's mesh, on the grips by inverse kinematics, fingers closed around the rim by its thickness, the grips turning with the wheel; <code>vehicles</code> reports « steering_wheel » model_role, « model_roles », « grips », « rim_thickness_m », « door_hinge » and « hands_to_wheel_cm » (palm to grip). The wheels and hubs (wheel_<em>, hub_</em>) and the collision box (collision_box) are not used yet: the wheels are still found on the geometry, the box is the model's bounds.</li>
+<li>Passengers: <code>game.seat(id, vehicle, {clip})</code> seats a character (a companion of the <code>accompagner</code> system does it by itself) at a passenger seat, playing a sitting clip of its own model (never a made-up pose; a character that has animations but no sitting clip stays as it is, and <code>accompagner</code> hides it). A model with no animation at all (no skeleton, no clip: a capsule, a statue) still gets into a car or a boat where one sits (« pose_conducteur » « assis »), hidden while seated like a driver who cannot sit, and shown again when it gets up; astride (a motorbike, a jet ski) it is refused and stays as it is. A car: « passagers » seats (3 by default: beside the driver on the right, then the back seats right to left); a motorbike: one, behind the rider; a boat: like a car when « pose_conducteur » is « assis », one behind the rider when « califourchon », none otherwise; « conducteur » off: none shown. « passager_avant », « passager_hauteur », « passager_cote » (meters) move them all: check a screenshot. <code>game.seat(id, nil)</code> gets it up.</li>
+<li>Copies: <code>game.clone(id, pos)</code> of a vehicle gives another vehicle you can drive, with its wheels; a vehicle hidden then shown again (<code>game.set_visible</code>) is a vehicle again.</li>
+<li>Scripts: <code>game.drive(id)</code> puts the player in, <code>game.leave_vehicle()</code>, <code>game.driving()</code> (the vehicle driven or nil), <code>game.vehicle(id)</code> (speed in km/h, driven, flipped, motorbike, fallen, lean in degrees). Events <code>vehicule.monte</code> and <code>vehicule.descendu</code> (cible, qui): a race starts when the player gets in; <code>vehicule.tombe</code> (cible, qui if someone rode it) when a motorbike falls over.</li>
+<li>Water (WM-642): water slows a car or a motorbike by the part of it that is in the water, in a shallow ford as in deep water: the drag of water (½ × 1000 kg/m³ × speed²) on its wet section seen from the front (or the side), measured on its bounds (under its body only its wheels, above it its whole width). Fords are crossed at walking pace in real life: a car that coasts into 25 cm of water at 40 km/h is down to about 10 km/h 30 m further; at full throttle it crosses much slower than on the road. Drowned at 40 km/h, it stops within about 10 m. Water up to its air intake also drowns its engine: it no longer moves by itself (brakes and steering still work, the rider can get out), and the <code>vehicule.noye</code> event {cible, qui?} fires once. The depth is « profondeur_gue » (m above the bottom of the wheels; 0, the default: 30 % of its height measured on its model, about 43 cm for a 1.45 m sedan; set 0.7 to 0.9 for an off-roader built for fords, and give it its real <code>masse</code>, 2000 to 2500: at 1200 kg an SUV floats from 58 cm of water, before the water reaches its intake; at 2200 kg it floats from about 85 cm and crosses 70 cm on its wheels). The intake is read at the front axle (between the wheels of a motorbike). A drowned engine stays dead, as in real life, until <code>game.repair_vehicle(id)</code>, or by itself once out of the water if « redemarre_hors_eau » is on. A boat or a jet ski never drowns. <code>game.vehicle(id).drowned</code> tells a script. <code>game_run</code>'s <code>vehicles</code> adds « wade_depth_m », « wade_measured », « drowned », « drownings », « water_depth_m » (the water above the bottom of its wheels, last step) and « water_drag_most_n » (the strongest water drag, N) for cars and motorbikes.</li>
+<li>Floating (WM-663): in deep water, the air in a car's body makes it float (Archimedes, its mass « masse » and the volume of its body measured on its bounds); its open engine compartment fills at once, so it floats nose down (« moteur »: avant, the default, arriere for tail down, centre to stay level); the water that comes in settles level inside, filling the low end first while the air stays at the back, so it tilts more and more as it fills, as a real front-engined car goes down engine first at a steep angle. It drifts with a river's current. Water comes in from below: it settles lower, goes under, and is full and on the bottom after « temps_couler » seconds (0, the default: from the vehicle, the water rising about 1.5 cm/s in its body up to its roof, about 70 s for a sedan; in real life 30 s to 2 min afloat, then 2 to 4 min to be under), where it stays. A 1200 kg sedan floats in about 55 to 70 cm of water, a 2200 kg off-roader in about 85 to 95 cm; shallower, nothing changes (a ford is crossed as before, slowed by the water). A motorbike does not float. <code>game_run</code>'s <code>vehicles</code> adds « float_depth_m » (the water depth it floats in, above the bottom of its wheels; 0: it does not float), « sink_seconds », « sink_measured », « filled » (the share of its body full of water), « float_lift_most_n », « floating_steps », « sunk » and « pitch_deg » (its nose above, positive, or below the horizontal).</li>
+<li>Lights (WM-798): on at night by default (« feux »: nuit): the headlights and tail lights come on by themselves at night, like street lamps; « jamais »: no lights at all; « toujours »: in daylight too. With « nuit » and « toujours », the stop lights light when it brakes (or stands with the driver's foot on the brake; the hand brake lights nothing) and the reversing light in reverse gear (not on a motorbike: one headlight, one tail light). Nobody at the wheel, or a drowned engine: everything is off. A headlight that leaves with its part in a crash stays off, the other one still lights the road; <code>game.repair_vehicle(id)</code> brings both back. Their place is found on the model: its roles (<code>lamp_front_left</code>...), otherwise its lamp materials (a name with light, lamp, phare..., or an emissive one), otherwise its shape: check <code>front_from</code>, <code>rear_from</code> and <code>at_m</code> in the report and a night screenshot; when it is wrong, write « phares_hauteur » (above the bottom of the wheels), « phares_ecart », « phares_avance » (and « feux_arriere_... »). Look: « phares_force », « phares_portee », « phares_ouverture », « phares_teinte », « stop_force »; at night, the glow of the rear lenses: « position_eclat » (tail lights, 0.21) and « stop_eclat » (stop lights, 2.5, times « stop_force »): keep the stop well above the tail lights, or braking no longer shows. The driver switches them with the <code>phares</code> control (L, R3 on a gamepad); a script with <code>game.vehicle_lights(id, "auto" | "on" | "off" | "always")</code>, <code>always</code> keeping a parked car lit. The switch is saved with the game; guests see the same lights. The cars of the traffic are not vehicles: their lights come from the Population setting <code>feux_voitures</code>, which reads the light settings of the model when it carries this system.</li>
+<li>A zone detects the driven vehicle as the player: a finish line works as for a runner.</li>
+<li>Check with <code>game_run</code> and <code>inputs</code>: press <code>interact</code> next to it, then hold <code>move_forward</code>; <code>vehicles</code> reports « kind » (car, motorbike, boat), <code>top_speed_kmh</code> (on its wheels, or on the water for a boat: a fall does not count), <code>travelled_m</code>, <code>flipped</code> (it turned over during the run) and <code>driven_s</code>, <code>wheels</code>, <code>invisible_wheels</code> and « model_wheels » (taken out of a one-piece model). A motorbike adds « max_lean_deg » (how far it leaned), « falls » and « fallen_now ». A vehicle that does not move: check its wheels are found and that it stands on the ground. A motorbike that falls at once: lower « maniabilite » or raise « equilibre ».</li>
+<li>A boat: set « sorte » to « bateau » and place it on the water (a lake or the sea, its bottom at the surface). No wheels: its hull is measured on its model (length, width slice by slice, bottom), how deep it sits comes from <code>masse</code>, its center of gravity is at the waterline so a mast does not capsize it. Per object: <code>masse</code> (motorboat 1200, rowing boat 150), « poussee » (engine thrust in N: 4000 for a 1200 kg motorboat, 800 for a rowing boat), « vitesse_max » (km/h, it levels off there at full thrust), « virage » (degrees per second at full rudder, once moving: 40 motorboat, 15 big boat). Driven like a car; the engine only pushes in water, so it runs aground on land and stays there. It rocks with the waves and drifts with moving water.</li>
+<li>For a boat, <code>game_run</code>'s <code>vehicles</code> adds « kind » « boat », « afloat_s », « aground_now », « aground_s », « draft_m » (how deep its hull sits) and « float_points » (where the water carries it, measured on the model; 4 or more). <code>game.vehicle(id)</code> has <code>boat</code> and <code>aground</code>. A boat that does not move: check it is on the water (« afloat_s » above 0) and not « aground_now ».</li>
+</ul>
+<h4 id="several-players">Several players<a class="headerlink" href="#several-players" title="Permanent link">&para;</a></h4>
+<p>The engine runs it once for the whole game: any player gets in and out with <code>interact</code>, drives with their own controls, and nobody gets into a vehicle another player drives (<code>vehicule.monte</code> and <code>vehicule.descendu</code> carry <code>joueur</code>). Every player sees the others seated on the vehicles they drive.
+- Crashes (WM-130, WM-813): any car dents where it is hit, deeper for a harder hit (settings <code>casse</code>, <code>casse_seuil</code>, <code>casse_profondeur</code>, <code>casse_raideur</code>, <code>casse_zone</code>; 0 = measured on the model), whether its model is in one piece or in several objects, with no name or role needed: the body is found on its geometry, the wheels are those of the vehicle, the cabin is measured. Everything comes from the physical contact (WM-823): the car and what it hits crush each other under the same force, the softer one more, the car slows down over several steps (about a tenth of a second at 50 km/h) instead of stopping dead, and hitting twice as hard costs what physics says; a parked car, a curb or a slow touch dents nothing. Against a wall at 50 km/h the front loses about 50 cm and the hood folds; a pole leaves a narrow, deep mark; never into the wheels or the cabin, and the physical body shrinks with it. <code>game_run</code>'s <code>vehicles</code> item gives <code>dents</code> (<code>hits</code>, <code>deepest_m</code>, <code>last_ms</code>, <code>prepare_ms</code>, <code>triangles_added</code>, or <code>refused</code> and why: no model, or an animated one). The crash is computed off the frame and shows 4 steps later. Parts (WM-814): the separate parts of the model (bumpers, hood, doors with their glass and trim, mirrors, lights, spoiler) are found from its shape and position, never from names; each bends with the body, then hangs by one side, then falls off as a physical object with its crumpled shape and its own mass, by the force that reaches its place; windows and lights crack into a star, then shatter with falling shards, and a shattered headlight stops shining. <code>casse_pieces</code> = how firmly they hold (0: nothing falls off); <code>casse_corrections</code> = "object name = part; other = fixed" when WorldMint gets one wrong; a model in a single block only dents. <code>casse_plis</code> (trial, off by default, WM-823): the hood found on the model's shape folds along two sharp, straight hinge lines inclined toward the hit corner, in an A that rises on the hit side, its joints with its neighbours staying closed and the wheels solid; a model in a single block keeps its ordinary dents. <code>casse_ossature</code> (trial, off by default, WM-886; wins over <code>casse_plis</code>): a front hit against the scenery is computed on a frame of nodes and bars drawn from the model's shape, on another thread; the game never waits, the sheet metal bends on contact against a fixed obstacle (the computation starts shortly before the hit; about 0.3 seconds later against anything that moves or gives way), and the front bumper and the grille fall to the ground as two separate objects when their fasteners give way. Side and rear hits, hits between two vehicles, multiplayer games, one-block models and cars carrying a fitted part keep the ordinary dents; after a saved game is loaded, the shape is there but the next hit starts from an unstressed frame. <code>game.vehicle_mounts(id)</code> lists each place. On a car made by the vehicle workshop (model with <code>wm_role</code> extras), the parts on a mount (<code>wm_break_force</code>) also fall off as physical objects of their <code>wm_mass</code>, at their place and at the car's speed: a mount takes the sideways part of the push on its part, the straight push where nothing backs the part (a mirror on its arm), and the part's own braking; a straight push on a bumper goes into the structure behind it. <code>game.damage_vehicle(id, point, direction, impulse)</code> hits it from a script, <code>game.repair_vehicle(id)</code> makes it as new; <code>game.vehicle(id).dent</code> (m) and <code>.parts_lost</code>; event <code>vehicule.choc</code> {cible, enfoncement, pieces, pendent, vitres}. The save keeps all of it (dents, lost parts and where they lie), with a drowned engine and the water inside; a save that is damaged, or made with another model, gives the car back intact and the report's <code>vehicles</code> item says why (<code>save_refused</code>). In a game with several players, each guest replays the host's hits: same dents, same lost parts, also for a guest who joins or comes back later; repairs show for everyone.
+- Mowing down breakable objects (WM-221): a driven car or motorbike that hits an object carrying the <code>casse</code> system with more energy than the object has left does not stop dead: it slows down while the object bends and resists, then the object breaks (a pole that gives way at its foot leaves whole, foot first, and tips back toward the vehicle) and the vehicle drives on. It loses the energy it takes to tear the object off, then the momentum the object really carries away (a pole hit at its foot spins and takes less; a light vehicle loses more than a heavy one), capped by its setting <code>fauche_perte</code> (km/h, 15 by default; 0 = it loses nothing), and dents from the energy the object absorbed (<code>vehicule.choc</code>, as for a crash). An object too strong for the hit stops it like a wall. The population's vehicles break nothing. What hits is the car's measured side profile, not the box of its bounds: with a bonnet lower than its roof, the pole is struck at the height of the nose, tips over the car and falls back on the ground a few metres from its foot (6.9 m for a 150 kg, 4 m pole hit at 50 km/h); a one-box vehicle (a flat front as tall as its roof) keeps its box, pushes the pole with its whole front and carries it on its flat roof.
+- Part slots for tuning (WM-817): setting <code>emplacements</code> (group « Pièces et tuning »), empty by default: then the slots found on the car, its breakage parts (kind <code>remplace</code>: bumper_front, hood, trunk, doors, mirrors, lights) and places measured on its shape (<code>posee</code>: spoiler on the trunk deck, side_skirts, wheel_arches, roof; <code>roue</code>: wheels; <code>interieur</code>: seats, steering_wheel). The file's roles take precedence over the shape, a written list over everything. Each row: <code>nom</code>, <code>piece</code>, <code>modeles</code> (comma-separated files or objects), <code>monte</code> ("origine" by default), <code>pose</code> (auto, meme_origine, mesuree, ancrage), <code>epouse</code> (auto, toute, pieds, non), and the correction <code>avant</code>, <code>haut</code>, <code>cote</code> (m), <code>tour</code> (degrees), <code>taille</code>. The measured shares are the <code>tuning_*</code> settings. The runtime report gives <code>slots</code> per car (name, kind, piece, from, boxes in model space, why when missing). A row whose <code>monte</code> names a model fits it at the start (WM-848), in the editor's view and in the game; the creator's file is never rewritten, the fit is cached in <code>.worldmint/cache/tuning</code>. Order (Q707 A): the file's anchor nodes (<code>wm_role</code> « ancre »), else as is when measured to share the car's origin (bounds over the slot, contact within 1 cm), else aligned by measure per kind (rim: axis = smallest extent, original diameter, face outwards; posee: <code>tuning_largeur</code> of the place's width, rear edge on a trunk deck, dropped to contact, its underside following the panel: whole if thinner than <code>tuning_mince</code>, its feet otherwise, smoothed over <code>tuning_lissage</code>; remplace: the original part's bounds within <code>tuning_ecart_taille</code>; interieur: inside the seat's box), then the row's correction. The editor shows a gizmo on the chosen row that writes <code>avant</code>, <code>haut</code>, <code>cote</code> on release. The report's slot gets <code>fit</code> (method, follows, scale, gap in mm, warning or why). A <code>remplace</code> part hides the original one, in the editor and in the game: its role's pieces, or each separate piece of the model (connected vertices) lying within the original bounds (<code>fit.original_hidden_triangles</code>; <code>fit.warning_original</code> when none is separate: the original stays drawn); <code>monte</code> back to "origine" shows it again. Breakage of fitted parts (WM-850): a fitted part dents with the body at its place, keeps the fixings (and <code>casse_pieces</code> strength) of the part it replaces, hangs, then falls as its own object; a spoiler is held by its feet on the trunk lid and leaves with it, side skirts by clips, rims never come off. <code>game.repair_vehicle</code> puts back the fitted part; swapping a part on a dented car fits the new one unbent and leaves the other dents. Swapping during the game (WM-849): <code>game.vehicle_slots(id)</code> lists the slots with their <code>models</code>, <code>fitted</code>, <code>coming</code>, <code>problem</code>; <code>game.fit_vehicle_part(id, slot, model)</code> mounts a model of the row's « modeles » (« origine »: back to the original) -&gt; true, or false and why. The part is read and fitted in the background and the old one stays until the new one is ready; speed, height, wheel radius and dents do not change, the lights are looked for again. So list in « modeles » every part the game may offer. Event <code>vehicule.piece</code> (cible, emplacement, avant, apres; raison and demande when the file could not be read); <code>game.override("vehicule.echange", ...)</code> accepts or refuses a part (price, level, garage). The report's <code>part_swaps</code> gives the count, <code>work_ms</code> (background) and <code>frame_ms</code> (in the frame). Only files, not objects of the scene; not saved and not shared between players yet. A replacing part makes the shape the car hits with larger only where it sticks out more than <code>tuning_depassement</code>.</p>
+<hr />
+<p><em>Cette page est générée automatiquement depuis le code de WorldMint (<code>modules/vehicule/module.json</code>, <code>modules/vehicule/AGENT.md</code>, <code>modules/events.json</code>) : elle suit toujours l'éditeur.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../brouillard/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Volume de brouillard">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Volume de brouillard
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../zone/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Zone">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Zone
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.sections","navigation.indexes","navigation.top","navigation.footer","search.highlight","content.code.copy","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copié dans le presse-papier","clipboard.copy":"Copier dans le presse-papier","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 de plus sur cette page","search.result.more.other":"# de plus sur cette page","search.result.none":"Aucun document trouvé","search.result.one":"1 document trouvé","search.result.other":"# documents trouvés","search.result.placeholder":"Taper pour démarrer la recherche","search.result.term.missing":"Non trouvé","select.version":"Sélectionner la version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>
