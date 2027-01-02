@@ -1,0 +1,4319 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The user guide of WorldMint, the 3D game editor where you build your game with an AI agent.">
+      
+      
+      
+        <link rel="canonical" href="https://prezzzze.github.io/worldmint-docs/en/sound/">
+      
+      
+      
+        <link rel="prev" href="../controls/">
+      
+      
+        <link rel="next" href="../display-settings/">
+      
+      
+        
+          <link rel="alternate" href="/worldmint-docs/fr/" hreflang="fr">
+        
+          <link rel="alternate" href="/worldmint-docs/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>Sound and the sound mixer - WorldMint</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="WorldMint" class="md-header__button md-logo" aria-label="WorldMint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WorldMint
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sound and the sound mixer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Light theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Dark theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/worldmint-docs/fr/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/worldmint-docs/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="WorldMint" class="md-nav__button md-logo" aria-label="WorldMint" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    WorldMint
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  WorldMint
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation and first launch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../editor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The editor
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  The editor
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/scene-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Scene tab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/game-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The game's systems and settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/scripts-tab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Scripts tab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/viewport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The 3D view
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The library
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/properties/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Menus and shortcuts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editor/creator-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Creator mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projects and scenes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The terrain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../city/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cities and roads
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Light and shadows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Materials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shaders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Game rules and menus
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Game rules and menus
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../triggers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Trigger: "when… then…"
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Animate and make cutscenes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../poses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adjusting a character's pose
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mouvements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Creating a move
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Physics, zones and character walking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicles-joints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vehicles, joints and ragdolls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The game interface: screens, menus, lists, text fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Videos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Particles and decals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Translating your game
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saved games
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playing with several players
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-hosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hosting your own lobby
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../survival/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Making a survival game
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Game controls
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sound and the sound mixer
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sound and the sound mixer
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sound-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sound groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-ducking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic ducking
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#muffling-the-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Muffling the sound
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3d-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3D sound
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-place-reverberates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The place reverberates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The place reverberates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guessed-places" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guessed places
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sound-of-an-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The sound of an engine
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tires-horn-crashes-and-wind" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tires, horn, crashes and wind
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-radio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The radio
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The radio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-music-may-you-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which music may you use?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#many-sounds-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many sounds at once
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thunder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thunder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rain
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ambience
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ambience">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-street" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The street
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#occasional-sounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Occasional sounds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-game-window-in-the-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The game window in the background
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-players-options-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The player's Options menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In scripts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the agent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="With the agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#measure-the-sound-of-a-test-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure the sound of a test run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-a-music-with-ace-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make a music with ACE-Step
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../display-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Display settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting a game
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Writing an extension
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Frequently asked questions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What's new
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Every editor control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Game systems
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22_3" id="__nav_22_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_22_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Game systems
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/ambiance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ambience
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/combat-basique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Basic combat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/casse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Breakage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Building
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/coffres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/accompagner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Companion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/fabrication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Crafting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/jour_nuit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Day and night
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/mort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Death and respawn
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/decalcomanie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Decal
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/dialogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dialogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/ennemis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enemies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/equipement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Equipment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/brouillard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fog volume
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/collecte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gathering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/soins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Healing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/sante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Health
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/barre_de_vie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Health bar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interface
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/inventaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inventory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/articulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Joint
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/savoir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Look zone
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/butin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Loot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/carte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Menu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/besoins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Needs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/particules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Particle effect
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/passage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Passage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/physique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Physics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/population/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Population
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/progression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Progression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/voix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Proximity voice
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/quetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quest log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Race
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/radio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Radio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/chiffon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ragdoll
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/tir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ranged weapons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/manche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Round
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/boutique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/commerces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shops of the city
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/sons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sounds
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/endurance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stamina
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/alterations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Status effects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/declencheur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/ecran_twitch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twitch screen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/vehicule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vehicle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/ecran_youtube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  YouTube player
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/systems/zone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zone
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  System events
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Game scripts (Luau)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/agent-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What the agent does
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/agent-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The agent's guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sound-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sound groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-ducking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automatic ducking
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#muffling-the-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Muffling the sound
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3d-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3D sound
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-place-reverberates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The place reverberates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The place reverberates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guessed-places" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guessed places
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sound-of-an-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The sound of an engine
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tires-horn-crashes-and-wind" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tires, horn, crashes and wind
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-radio" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The radio
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The radio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-music-may-you-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which music may you use?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#many-sounds-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many sounds at once
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thunder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Thunder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rain
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ambience" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ambience
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ambience">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-street" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The street
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#occasional-sounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Occasional sounds
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-game-window-in-the-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The game window in the background
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-players-options-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The player's Options menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        In scripts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With the agent
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="With the agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#measure-the-sound-of-a-test-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measure the sound of a test run
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-a-music-with-ace-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Make a music with ACE-Step
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="sound-and-the-sound-mixer">Sound and the sound mixer<a class="headerlink" href="#sound-and-the-sound-mixer" title="Permanent link">&para;</a></h1>
+<p>A WorldMint game plays <strong>WAV, MP3, OGG or FLAC</strong> files from your library: footsteps, hits, a fire's crackle, a music. The <strong>Sounds</strong> system places them on what makes them, without code (see <a href="../reference/systems/sons/">its reference</a>); a script plays them with <code>game.sound</code> and <code>game.music</code> (see the <a href="../reference/scripts/">scripts reference</a>). A long music takes no memory to speak of: from 15 seconds on, a file is read little by little while it plays, and it can last up to 4 hours.</p>
+<p>All these sounds go through the game's <strong>sound mixer</strong>: it sets the balance between the music, the noises, the ambience and the voices, for the whole game and all its scenes.</p>
+<h2 id="sound-groups">Sound groups<a class="headerlink" href="#sound-groups" title="Permanent link">&para;</a></h2>
+<p>Every sound belongs to a <strong>group</strong>. A new game has five, which always stay:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Name for scripts</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Music</strong></td>
+<td><code>music</code></td>
+<td>the background music, the fight music</td>
+</tr>
+<tr>
+<td><strong>Effects</strong></td>
+<td><code>effects</code></td>
+<td>noises: steps, hits, doors, gathering (by default, any sound without a group)</td>
+</tr>
+<tr>
+<td><strong>Ambience</strong></td>
+<td><code>ambience</code></td>
+<td>the loops of a place: a fire, a river, the wind</td>
+</tr>
+<tr>
+<td><strong>Voice</strong></td>
+<td><code>voice</code></td>
+<td>what characters say</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td><code>ui</code></td>
+<td>small cues: a menu click, an item picked up</td>
+</tr>
+</tbody>
+</table>
+<p>They are set in the <strong>Game settings</strong> panel, <strong>Sounds</strong> section (the <strong>Game settings</strong> button at the top of the <strong>Systems</strong> panel):</p>
+<ul>
+<li>the <strong>slider</strong> sets the group's volume, from 0 to 100%;</li>
+<li>the <strong>speaker</strong> mutes it (it is no longer heard); a second click brings it back;</li>
+<li><strong>Add a group</strong> creates a new one: a radio, a boss's voice. Its name is enough; the name for scripts comes from it ("Radio de bord" gives <code>radio_de_bord</code>), and shows on hover. The cross removes an added group; the five default ones cannot be removed.</li>
+</ul>
+<p>Lowering a group changes all its sounds at once: for an ambience that is too loud, lower <strong>Ambience</strong> rather than each fire.</p>
+<h2 id="automatic-ducking">Automatic ducking<a class="headerlink" href="#automatic-ducking" title="Permanent link">&para;</a></h2>
+<p>A ducking rule makes a group quieter while another one plays, then brings it back: the music goes under the voices, without a script. A new game has one: <strong>Voice</strong> lowers <strong>Music</strong> to 40%.</p>
+<p>In the <strong>Automatic ducking</strong> section:</p>
+<ul>
+<li><strong>While this group plays</strong>: the group that triggers it (a sound too far away to be heard does not count, nor a muted group);</li>
+<li><strong>Lower this group</strong>: the one that gets quieter;</li>
+<li><strong>Down to</strong>: how much of its volume it keeps;</li>
+<li><strong>Fall time</strong> and <strong>Recovery time</strong>: in how many seconds it gets quieter, then comes back once silence returns.</li>
+</ul>
+<p><strong>Add a ducking rule</strong> creates another one; <strong>Remove this ducking rule</strong> deletes it.</p>
+<h2 id="muffling-the-sound">Muffling the sound<a class="headerlink" href="#muffling-the-sound" title="Permanent link">&para;</a></h2>
+<p>A <strong>muffled</strong> group loses its highs, as if heard under water, behind a wall or through a radio. From 0 (clear sound) to 1 (under water).</p>
+<ul>
+<li><strong>While playing</strong>, most often: a <a href="../triggers/">Trigger</a> rule with the action <strong>Muffle the sound</strong>. For example on a zone placed over the water: "on entering", muffle <strong>All the game's sound</strong> to 1; "on leaving", to 0. The action <strong>Mute or unmute a group of sounds</strong> silences a group (the ambience during a story scene), then brings it back.</li>
+<li><strong>All the time</strong>: the folded <strong>Muffled groups</strong> section muffles a group for the whole game.</li>
+</ul>
+<p>To make a cave or a church <strong>reverberate</strong>, see <a href="#the-place-reverberates">The place reverberates</a>.</p>
+<h2 id="3d-sound">3D sound<a class="headerlink" href="#3d-sound" title="Permanent link">&para;</a></h2>
+<p>A sound <strong>placed in the world</strong> (an engine, a bird, footsteps, the video of a screen) is heard as in reality, with nothing to set:</p>
+<ul>
+<li><strong>distance</strong>: it loses half its strength each time the distance doubles (6 dB);</li>
+<li><strong>air</strong>: far away it becomes duller, because the air holds back the high notes;</li>
+<li><strong>direction</strong>: left, right, and a little duller when it comes from behind. If the player chooses <strong>5.1</strong> or <strong>7.1</strong> in their <a href="#the-players-options-menu">Options</a>, it comes from the speakers around them;</li>
+<li><strong>speed</strong> (the Doppler effect): a car sounds higher as it comes closer, lower as it moves away. A player who teleports or a camera that cuts does not change the pitch;</li>
+<li><strong>walls</strong>: behind a wall, a building or a hill, it is quieter and duller; at the corner it comes back little by little.</li>
+</ul>
+<p>The collapsed section <strong>3D sound</strong> sets it for the whole game:</p>
+<ul>
+<li><strong>Doppler effect</strong>, <strong>Air over distance</strong>, <strong>Sounds from behind</strong>, <strong>Walls</strong> and <strong>Reverb</strong>, from 0% (off) to 100% (as in reality). With all of them at 0%, a placed sound only keeps its distance and its side;</li>
+<li><strong>Guessed places</strong>, off at first: WorldMint makes each place reverberate <a href="#guessed-places">from what surrounds the player</a>;</li>
+<li><strong>Air temperature</strong> and <strong>Air humidity</strong> (20 °C and 70% at first): what the muffling of the air depends on;</li>
+<li>for each group, how its sounds fade between their full-volume distance and their range: <strong>As in reality</strong>, <strong>In a straight line</strong>, or <strong>By hand</strong>, with the volume at 20, 40, 60 and 80% of the way.</li>
+</ul>
+<p>The <strong>voices of the other players</strong> fade with distance and change sides, but keep their pitch and their high notes: they stay easy to understand. The sound of a <strong>video</strong> keeps its pitch, to stay with its picture. Behind a wall, a voice gets quieter but stays easy to understand, and a YouTube or Twitch screen gets quieter without getting duller.</p>
+<p>What stops a sound: the terrain, the buildings, and any fixed object with a collision that is at least 70 cm in its two largest dimensions (a wall, a closed door, a rock). What lets it through: vehicles, characters, moving objects, posts, trees, street furniture, and an object made mostly of gaps or glass (a wire fence, a railing, a separate pane of glass). The windows of a building count as its wall. An object without a collision stops nothing.</p>
+<h2 id="the-place-reverberates">The place reverberates<a class="headerlink" href="#the-place-reverberates" title="Permanent link">&para;</a></h2>
+<p>Footsteps in a church, a shot in a tunnel: the place holds the noise for a moment after it. This is the <strong>reverb</strong>. No place reverberates until you say so, with a zone or with <a href="#guessed-places">guessed places</a>.</p>
+<ol>
+<li>Place a <a href="../physics-zones/#zones">zone</a> that covers <strong>the whole</strong> place, entrance included.</li>
+<li>In its settings, <strong>Reverb</strong>: <strong>Small room</strong>, <strong>Large hall</strong>, <strong>Stairwell</strong>, <strong>Underground car park</strong>, <strong>Tunnel</strong>, <strong>Cave</strong> or <strong>Church</strong>. Each comes from a real place, measured.</li>
+</ol>
+<p>That is all: no rule, no script. In the zone, the sounds <strong>placed in the world</strong> reverberate: footsteps, shots, an engine and its tyres, thunder, the video of a screen. Music, the interface and a narration, never. A noise close by stays clear; the same one at the far end of the place drowns in it, as in reality. A noise made outside or behind a wall reverberates less.</p>
+<ul>
+<li><strong>By hand</strong> shows four settings: <strong>Length</strong>, <strong>High notes</strong>, <strong>Delay</strong> and <strong>Strength</strong>.</li>
+<li>Two zones one inside the other: the smaller one counts (the crypt under the church). A zone that moves, the cabin of an elevator, works too.</li>
+<li>From one place to another, sounds pass over in half a second, and what was still reverberating dies by itself. A pause or a scene change stops it.</li>
+<li><strong>The voices of the other players</strong> reverberate less, so that they stay easy to understand. In <strong>3D sound</strong>, each group's share can be set: 40% for <strong>Voice</strong>, 100% for the others.</li>
+<li><strong>In multiplayer</strong>, each player hears the place they are in.</li>
+</ul>
+<p>For a moment rather than a place (a dream, a fainting spell), a <a href="../triggers/">Trigger</a> rule: <strong>Then</strong>, <strong>Change the reverb</strong>. Another rule, with <strong>The one of the place the player is in</strong>, gives it back to the zones.</p>
+<h3 id="guessed-places">Guessed places<a class="headerlink" href="#guessed-places" title="Permanent link">&para;</a></h3>
+<p>In <strong>3D sound</strong>, tick <strong>Guessed places</strong>: WorldMint looks at what surrounds the player, several times a second, and makes the place reverberate without a single zone.</p>
+<ul>
+<li><strong>In an open field</strong>, almost nothing. <strong>In a street</strong>, the fronts of the buildings send sounds back, and a little of them stays. <strong>In a tunnel</strong>, it lasts longer. <strong>In a room</strong>, it depends on its size and its ceiling.</li>
+<li><strong>An echo</strong>: a gunshot facing a cliff, or at the end of a large square, comes back after a moment, fainter and duller. At 150 m, it takes almost a second.</li>
+<li>A zone that reverberates and a Trigger rule always come first: keep them for the places that matter, a church or a cave.</li>
+<li>What counts: the terrain, the buildings and the fixed objects <a href="#3d-sound">that stop a sound</a>. A tunnel made of objects without a collision does not reverberate.</li>
+<li>For an echo to be heard, the sound must be short, under 15 s, with a <strong>range</strong> that covers the way there and back: more than 300 m for a cliff 150 m away. A very loud noise, a gunshot, also keeps its full volume further away (5 to 10 m rather than 2): otherwise its echo is hardly heard. It then also fills a street or a tunnel more. A loop or a piece of music has none.</li>
+<li>The setting applies to the whole game: listen to your places after ticking it. Unticked, it costs nothing.</li>
+</ul>
+<h2 id="the-sound-of-an-engine">The sound of an engine<a class="headerlink" href="#the-sound-of-an-engine" title="Permanent link">&para;</a></h2>
+<p>A car or a motorbike of the <a href="../reference/systems/vehicule/">Vehicle</a> system makes its engine heard as soon as you give it <strong>loops</strong>: recordings of a real engine, each one held at a steady speed (at idle, around 2,000 rpm, around 4,000…). WorldMint ships none. Without a file, the engine is silent.</p>
+<p>In the vehicle's settings, <strong>Engine sound</strong> section:</p>
+<ul>
+<li><strong>Idle</strong>, then <strong>Loops under load</strong>: 1 to 8 loops of the engine pulling. Two or three are enough to start with;</li>
+<li><strong>Engine braking loops</strong>: the foot lifted. Without them, the loops under load go on, quieter;</li>
+<li><strong>Start</strong> and <strong>Stop</strong>: played once, when the driver gets in and out;</li>
+<li><strong>Cylinders of the recorded engine</strong>: WorldMint needs it to measure the speed of each loop, from its pitch. It writes it under the name of the loop ("Measured: 2480 rpm"). If it is wrong, write the right one in <strong>Engine speed</strong>;</li>
+<li><strong>Loop volume</strong> and <strong>Idle: volume</strong>: to match recordings that are louder or softer, without touching the files;</li>
+<li><strong>Engine volume</strong>, <strong>Full volume up to</strong>, <strong>Range</strong> and <strong>Sound group</strong>.</li>
+</ul>
+<p>In the game, the two loops around the engine speed fade into each other, and their pitch follows it: you hear the engine rise, drop at each gear, and the foot that lifts. The sound comes from the vehicle: distance, the Doppler effect and walls apply to it.</p>
+<p>The nearest engines are heard: 8 in <strong>High</strong> quality, 6 in <strong>Medium</strong>, 4 in <strong>Low</strong>. The others fade out, and come back the same way. The cars of the traffic (<a href="../reference/systems/population/">Population</a> system) have their engine too, if their model has these settings.</p>
+<p>Pulling away with the pedal to the floor, the engine first picks up speed, then rises with the car: <strong>Pulling away: how high the engine climbs first</strong> sets that first climb.</p>
+<p>A <strong>boat</strong> has no engine sound yet. In <strong>multiplayer</strong>, every player hears the engines, including those of the vehicles the others drive.</p>
+<p>A script changes how the engine speed becomes a sound by overriding <code>vehicule.son_moteur</code>. An electric motor, whose pitch follows the speed and ignores the gears:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">game</span><span class="p">.</span><span class="nf">override</span><span class="p">(</span><span class="s2">"vehicule.son_moteur"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">default</span><span class="p">,</span><span class="w"> </span><span class="nv">cible</span><span class="p">,</span><span class="w"> </span><span class="nv">regime</span><span class="p">,</span><span class="w"> </span><span class="nv">charge</span><span class="p">,</span><span class="w"> </span><span class="nv">rapport</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="mi">800</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">game</span><span class="p">.</span><span class="nf">vehicle</span><span class="p">(</span><span class="nv">cible</span><span class="p">).</span><span class="nv">speed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">charge</span><span class="w">   </span><span class="c1">-- the engine speed heard, the volume, the load</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="tires-horn-crashes-and-wind">Tires, horn, crashes and wind<a class="headerlink" href="#tires-horn-crashes-and-wind" title="Permanent link">&para;</a></h2>
+<p>The other noises of a car or a motorbike are chosen the same way, in three sections of its settings. Each one is optional: without a file, it is silent and costs nothing.</p>
+<ul>
+<li><strong>Tire sounds</strong>: the <strong>Screech</strong> starts when a wheel slips more than the chosen threshold (15% to start with), when braking as well as sideways, and rises with the slip. On gravel, grass or water, nothing screeches. The <strong>Rolling</strong> noise rises with the speed; it can have one loop per ground, <strong>asphalt</strong>, <strong>gravel</strong>, <strong>grass</strong> and <strong>water</strong>, and one for all the others;</li>
+<li><strong>Horn and crashes</strong>: the <strong>Horn</strong> sounds as long as the driver holds <strong>Honk</strong> (<strong>N</strong>). A file shorter than 0.6 s plays in full at each press. A <strong>Light</strong>, <strong>Medium</strong> or <strong>Heavy hit</strong> plays according to the energy of the crash, on top of the noise of what breaks;</li>
+<li><strong>Cabin and wind</strong>: with the camera inside the cabin, the outside is muffled and the <strong>Interior</strong> loop plays. The <strong>Wind</strong> rises with the speed.</li>
+</ul>
+<p>WorldMint recognizes the ground from its painted material, its biome, or the name of the object and its material; a city street is asphalt. If it is wrong, give the ground object the tag <code>sol.asphalte</code>, <code>sol.gravier</code>, <code>sol.herbe</code> or <code>sol.eau</code>.</p>
+<p>The range and the sound group chosen in <strong>Engine sound</strong> hold for all these noises, and in multiplayer every player hears them.</p>
+<h2 id="the-radio">The radio<a class="headerlink" href="#the-radio" title="Permanent link">&para;</a></h2>
+<p>The <a href="../reference/systems/radio/">Radio</a> system puts stations in your vehicles, or in a set placed in a garage or a café. No script.</p>
+<ol>
+<li>Add the <strong>Radio</strong> system to the game, and one row per station in <strong>Stations</strong>: its name, its volume, shuffled or in order.</li>
+<li>In <strong>Tracks</strong>, one row per file: its station, the file, its title. A <strong>jingle</strong> or a <strong>voice</strong> plays between two tracks.</li>
+<li>Put <strong>Radio</strong> on a vehicle, or on the object that serves as a set.</li>
+</ol>
+<p>In the game, <strong>Next station</strong> (<strong>F</strong>, or the d-pad to the left on a gamepad; the player can change the key) goes from one station to the next, then turns off. On foot, the same control tunes the placed set within reach. On a gamepad, the d-pad to the left changes the station when there is a radio to tune, and the item held in hand everywhere else.</p>
+<ul>
+<li><strong>A station waits for nobody</strong>: it goes on with the time of the game, even when nobody listens. Get out for two minutes, it has moved on two minutes. Pausing the game stops it.</li>
+<li><strong>In the car</strong>, it is clear and stereo. <strong>Outside</strong>, it comes from the car, like a small speaker, and drops further with the doors shut. A motorbike, a boat or a convertible (<strong>The cabin muffles the outside</strong> at 0) has no doors to hold it in.</li>
+<li><strong>It goes under the voices</strong>, like all music (its group is <strong>Music</strong>). In the car, the game's background music goes silent and comes back when the radio turns off; <strong>Keep the game's music on board</strong> leaves both.</li>
+<li><strong>In multiplayer</strong>, every player hears the same passage at the same time, and so does a player who joins later. Only the chosen station goes over the network. Only a player seated in the vehicle changes its station.</li>
+<li><strong>A missing or unreadable file</strong> is skipped, and the game's log says so. An empty station stays silent.</li>
+<li>The nearest radios are heard: 6 in <strong>High</strong> quality, 4 in <strong>Medium</strong>, 3 in <strong>Low</strong>. A station heard from ten cars is read only once, and a station nobody hears costs nothing.</li>
+</ul>
+<p>A script reads and sets a radio with <code>game.radio(id)</code>; the <a href="../triggers/">Trigger</a> turns it on or off or picks its station with the <code>radio.regler</code> event.</p>
+<h3 id="which-music-may-you-use">Which music may you use?<a class="headerlink" href="#which-music-may-you-use" title="Permanent link">&para;</a></h3>
+<p>WorldMint ships no music. <strong>Buying a track or streaming it does not give you the right to put it in a game</strong>, even a free one: you need the written permission of its authors and its publisher. You may use:</p>
+<ul>
+<li>your own music, or music a musician has granted you in writing;</li>
+<li><strong>CC0</strong> music, free of any right: for example on <a href="https://freesound.org">Freesound</a> or <a href="https://opengameart.org">OpenGameArt</a>, filtering by licence;</li>
+<li><strong>CC-BY</strong> music, provided you <strong>credit</strong> the author, the title and the licence in your game: for example on <a href="https://freemusicarchive.org">Free Music Archive</a>. Avoid <strong>NC</strong> (no commercial use) and <strong>ND</strong> (no changes) licences for a game you sell.</li>
+</ul>
+<p>Read the licence of each track, and keep a copy of it with its address.</p>
+<h2 id="many-sounds-at-once">Many sounds at once<a class="headerlink" href="#many-sounds-at-once" title="Permanent link">&para;</a></h2>
+<p>In a city or a battle, hundreds of sounds may play at the same time. Beyond a certain number, WorldMint keeps the most useful ones: first those of the groups with the highest <strong>priority</strong>, then the loudest where the player is. The others go on silently, and come back where they are, smoothly, when the player gets closer: a campfire does not start over.</p>
+<p>The folded section <strong>How many sounds at once</strong> sets them:</p>
+<ul>
+<li><strong>High</strong>, <strong>Medium</strong> and <strong>Low</strong>: how many sounds are really heard, depending on the quality the player chose (64, 48 and 32 to start with);</li>
+<li>the <strong>priority</strong> of each group, from 0 to 100: <strong>Music</strong> 100, <strong>Voice</strong> 90, <strong>Interface</strong> 70, the others 50.</li>
+</ul>
+<p>The background music, the other players' voices, and the sound of videos and live streams are never cut by another sound. Beyond 256 sounds in all, the least useful is forgotten.</p>
+<h2 id="thunder">Thunder<a class="headerlink" href="#thunder" title="Permanent link">&para;</a></h2>
+<p>During a storm, WorldMint plays the thunder of each flash. Choose its sounds in <strong>Game settings</strong>, <strong>Thunder</strong> section, next to the weather; with no sound chosen, the storm stays silent.</p>
+<ul>
+<li><strong>Close thunder</strong> (dry cracks), <strong>Medium thunder</strong> (rolling) and <strong>Distant thunder</strong> (low rumbles): a list of sounds for each, all optional. <strong>Shift+click</strong> adds one to the list; at each flash one of them is drawn at random, never the same twice in a row. An empty list takes its neighbor's sounds. Recordings of at least 5 seconds give the best rolls;</li>
+<li><strong>Close up to</strong> and <strong>Medium up to</strong> (1000 m and 5000 m at first): the distances where one gives way to the next, blending;</li>
+<li><strong>Heard up to</strong> (20,000 m at first): farther away, you see the flash without hearing it;</li>
+<li><strong>Thunder volume</strong> and <strong>Thunder group</strong> (<strong>Ambience</strong> at first).</li>
+</ul>
+<p>The rest happens by itself, as in reality:</p>
+<ul>
+<li>the noise comes <strong>after the flash</strong>: 3 seconds per kilometer, counted to the point of the lightning closest to the player, even if they moved in the meantime;</li>
+<li>the air <strong>dulls</strong> it: dry up close, muffled far away;</li>
+<li>it <strong>rolls</strong> for a shorter or longer time: a close vertical flash cracks, a long one lying under the clouds rumbles for a while, because each of its parts is at a different distance;</li>
+<li>a <strong>pause</strong> of the game holds it back, and a change of scene silences it. The player's speed does not change it; inside a building or a closed car it gets quieter and duller, like the rain.</li>
+</ul>
+<p>In a multiplayer game, each player hears the thunder of the flashes they see.</p>
+<h2 id="rain">Rain<a class="headerlink" href="#rain" title="Permanent link">&para;</a></h2>
+<p>When it rains, WorldMint plays the noise of the rain. Choose its sounds in <strong>Game settings</strong>, <strong>Rain sound</strong> section, under <strong>Thunder</strong>; they are all optional, and with none, the rain stays silent.</p>
+<ul>
+<li><strong>Light rain</strong>, <strong>Medium rain</strong> and <strong>Heavy rain</strong>: the background noise. It follows how hard it rains, blends from one to the next, and dies away with the rain. An empty list takes its neighbor's sounds;</li>
+<li><strong>Rain on a roof</strong>: the rain heard from inside, on the roof right above the player;</li>
+<li><strong>Rain on a car</strong>: the rain on the bodywork, when the camera is inside a closed car;</li>
+<li><strong>Drops on metal</strong>, <strong>wood</strong>, <strong>stone</strong>, <strong>glass</strong>, <strong>foliage</strong>, <strong>water</strong> and <strong>earth</strong>: the drops falling around the player, depending on what they hit;</li>
+<li><strong>Rain volume</strong> and <strong>Rain group</strong> (<strong>Ambience</strong> at first).</li>
+</ul>
+<p>Use even recordings of at least 10 seconds, with no thunder or voices. WorldMint loops them without an audible join and evens out their level: heavy rain always sounds louder than light rain. <strong>Shift+click</strong> adds a sound to a list.</p>
+<p>The rest happens by itself:</p>
+<ul>
+<li><strong>under a roof</strong>, the outside gets quieter and duller, the more so as the place is closed: half under a porch, fully in a room. The roof and the walls must have a collision;</li>
+<li><strong>the roof</strong> is heard only when it is close: on the ground floor of a ten-storey building, you do not hear it;</li>
+<li><strong>the drops</strong>: up to 8 places at once in High quality, 6 in Medium, 4 in Low, always where the rain really falls. The material of an object is the one of its <strong>Breakage</strong> system (<strong>Material</strong>), otherwise the one its model shows;</li>
+<li>with the camera behind the car, on a motorbike or in a convertible, the rain sounds as it does on foot;</li>
+<li><strong>snow</strong> makes no noise, and each player of a multiplayer game hears the rain they see.</li>
+</ul>
+<h2 id="ambience">Ambience<a class="headerlink" href="#ambience" title="Permanent link">&para;</a></h2>
+<p>The <a href="../reference/systems/ambiance/">Ambience</a> system gives the world its background sound: the rumble of a city center, the birds of a park, crickets at night, the wind on a roof. No script, and nothing to place in a WorldMint city. WorldMint ships none of these sounds: <a href="#which-music-may-you-use">see where to find some</a>.</p>
+<ol>
+<li>Add the <strong>Ambience</strong> system to the game. In <strong>Profiles</strong>, one row per ambience: "Center", "Residential", "Park".</li>
+<li>In <strong>Beds</strong>, one row per file: its profile, the file, then when it plays (<strong>Hour</strong>, <strong>Weather</strong>) and <strong>Where</strong>. A good city profile has a day bed, a night bed, and a wind <strong>High up</strong>.</li>
+<li>In <strong>Districts</strong>, the name of a district of your city, or of a district style, and its profile. The arrow lists those of the open city; another name can be typed. <strong>Everywhere else</strong> gives the profile of the rest of the world.</li>
+<li>In <strong>Traffic and crowd</strong>, a file for the cars, one for the passers-by, and one for the fast road if your city has one. See <a href="#the-street">The street</a>.</li>
+<li>In <strong>Occasional sounds</strong>, what is heard now and then: "Dog", "Door", "Siren". Then their files, several for each, in the next list. See <a href="#occasional-sounds">Occasional sounds</a>.</li>
+<li>For another place (a forest, a beach, a café), place a <a href="../physics-zones/#zones">zone</a> and pick its <strong>Ambience</strong>. It wins over the district. This works without a city too.</li>
+</ol>
+<p>The rest happens by itself:</p>
+<ul>
+<li><strong>from one district to the next</strong>, the beds cross over 30 m, or more with <strong>Fade between two districts</strong>. Crossing the border back and forth does not restart a sound;</li>
+<li><strong>day and night</strong> follow the sun of the realistic sky, or the <strong>Day and night</strong> system; the beds cross at dawn and dusk;</li>
+<li><strong>climbing</strong> to a roof, the street fades and turns dull, and the wind comes. At 30 m above the ground, it is there in full (<strong>High up from</strong>);</li>
+<li><strong>indoors</strong> and in a closed car, the outside is muffled, as through walls. An <strong>Inside</strong> bed is only heard there;</li>
+<li><strong>rain</strong> has <a href="#rain">its own sounds</a>: do not put any in a bed, it would be heard twice.</li>
+</ul>
+<p>Pick recordings <strong>made to loop</strong>, one to five minutes long: if the end of a file does not meet its start, the seam is heard. A long file weighs nothing in memory. At most 6 beds are heard at once in <strong>High</strong> quality, 5 in <strong>Medium</strong> and 4 in <strong>Low</strong>; with the street and the occasional sounds, 12, 10 and 8 sounds. In multiplayer, everyone hears the place they are in, and nothing goes over the network.</p>
+<h3 id="the-street">The street<a class="headerlink" href="#the-street" title="Permanent link">&para;</a></h3>
+<p>The noise of cars and people comes from the streets themselves: one hears on which side the avenue is. It follows the <a href="../reference/systems/population/">Population</a>, which it therefore needs:</p>
+<ul>
+<li>a busy avenue rumbles more than a quiet street, and an empty street is silent. Twice the cars is 3 dB more: a little louder to the ear;</li>
+<li>a traffic jam rumbles less than a stream that flows;</li>
+<li>the nearest cars have <a href="../reference/systems/vehicule/">their own engine</a>: the traffic is all the others;</li>
+<li>a <strong>fast road</strong> is heard from afar, 3 dB less each time the distance doubles. Without a file of its own, it takes the traffic one.</li>
+</ul>
+<p>Pick even rumbles, a minute long or more, with no horn or voice standing out: they would be recognized at every turn. Beside a busy avenue, the file is heard roughly as it is; <strong>Volume</strong> matches it with the others. If your city bed already contains traffic, lower it.</p>
+<h3 id="occasional-sounds">Occasional sounds<a class="headerlink" href="#occasional-sounds" title="Permanent link">&para;</a></h3>
+<p><strong>Times per hour</strong> counts in real hours: 60 is about once a minute, at irregular moments. <strong>Hearing distance</strong> says how far the sound carries; it always starts some way off from the player, outside, never inside a building, and never in the same place. A file never plays twice in a row, if there are several. Two players side by side hear the same dog at the same moment.</p>
+<h2 id="the-game-window-in-the-background">The game window in the background<a class="headerlink" href="#the-game-window-in-the-background" title="Permanent link">&para;</a></h2>
+<p>When the player minimizes the game window, or switches to another window (a browser, a chat), the folded section <strong>Game window in the background</strong> decides what the sound does:</p>
+<ul>
+<li><strong>Mute the sound</strong> (the starting setting): the game goes silent, then comes back when the player returns;</li>
+<li><strong>Lower the sound</strong>: it goes on, quieter (<strong>Lowered to</strong>, 30% by default);</li>
+<li><strong>Keep the sound</strong>: nothing changes, for a game you listen to while doing something else.</li>
+</ul>
+<p>The sound fades out and back in smoothly, without clicks. A game started <strong>in the background</strong> for a test (by the agent or the tests) always stays silent: you never hear a test you are not watching.</p>
+<h2 id="the-players-options-menu">The player's Options menu<a class="headerlink" href="#the-players-options-menu" title="Permanent link">&para;</a></h2>
+<p>The <a href="../reference/systems/menu/">Menu</a> system offers the player, in <strong>Options</strong>, <strong>Sound</strong> section, the <strong>Master volume</strong> and one setting per group of the sound mixer, under its name in the player's language. Their choice adds to your mix: if they set the music to 50% and you set it to 80%, it plays at 40%. In a game with several players that has <a href="../multiplayer/">Proximity voice</a>, the <strong>Microphone</strong> line there chooses between push to talk and an open microphone.</p>
+<p>The <strong>Sound output</strong> line there chooses between <strong>Stereo</strong> (headphones or two speakers, at first), <strong>5.1</strong>, <strong>7.1</strong> and <strong>Automatic</strong> (as many channels as their device announces). The player always decides: the game has no setting for it. Their choice applies at once, stays on their PC like their volumes, and also holds when they join someone else's game. A device with too few channels plays in stereo: no sound is lost.</p>
+<p>If you changed the look of the delivered <strong>Options</strong> screen, the line is already there: it is part of its <strong>Choix</strong> list. If you made your own options screen, add a button whose script calls <code>game.sound_output("5.1")</code>, and keep the choice with <code>game.save</code>. In a multiplayer game, keep the delivered screen: only that one also sets a guest's PC.</p>
+<h2 id="in-scripts">In scripts<a class="headerlink" href="#in-scripts" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>game.sound(file, {group = "ambience"})</code> puts a sound in a group, by its name for scripts or by its name ("Ambience"); without <code>group</code>, it goes to <strong>Effects</strong>. <code>game.music</code> goes to <strong>Music</strong>.</li>
+<li><code>game.mute(group, true)</code> mutes a group, <code>game.mute(group, false)</code> brings it back; <code>"master"</code> means all the sound.</li>
+<li><code>game.muffle(group, 0.8, {fade = 0.5})</code> muffles it, over half a second.</li>
+<li><code>game.reverb("grotte", {strength = 1, fade = 0.5})</code> makes the sounds of the world reverberate as in a cave, wherever the player is, until <code>game.reverb()</code>. The places: <code>petite_piece</code> (a small room), <code>grande_salle</code> (a hall), <code>escalier</code> (a stairwell), <code>parking</code>, <code>tunnel</code>, <code>grotte</code> (a cave), <code>eglise</code> (a church), and <code>aucune</code> (none).</li>
+<li><code>game.volume(group, 0.5)</code> sets the player's volume, for an options menu of your own.</li>
+<li><code>game.sound_output("stereo")</code>, <code>"5.1"</code>, <code>"7.1"</code> or <code>"auto"</code> changes the player's sound output; with nothing, it returns their choice.</li>
+<li><code>game.sound_groups()</code> gives the list of groups, with their name in the player's language.</li>
+<li><code>game.sound_context()</code> tells where the listener is: the nearby districts and their weight, the height above the ground, whether it is indoors, how many cars and passers-by are within 100 m, and how far the fast road is.</li>
+<li><code>game.sound_set(sound, {volume = 0.5, pitch = 1.2, lowpass = 800, fade = 0.2})</code> changes a sound <strong>while it plays</strong>, without restarting it: an engine that revs up, a voice behind a closing door. <code>sound</code> is the number <code>game.sound</code> returns. Only the fields given change, and each glides over <code>fade</code> seconds (at least a hundredth), without a click:<ul>
+<li><code>volume</code> and <code>pitch</code> (2 is an octave up);</li>
+<li><code>lowpass</code>, a frequency in Hz: above it the sound is muffled (3 dB less at that frequency, then 12 dB per octave); around 800 Hz it sounds behind a wall; 0 removes the filter;</li>
+<li><code>at</code> moves a placed sound to a point, or makes it follow an object.</li>
+</ul>
+</li>
+</ul>
+<p>In multiplayer, the change is not sent to the other players yet: they hear the sound as it started.</p>
+<p>A group that does not exist is an error, shown in the game's console.</p>
+<h2 id="with-the-agent">With the agent<a class="headerlink" href="#with-the-agent" title="Permanent link">&para;</a></h2>
+<p>The agent puts the sounds it writes in the right group, sets the balance with the sound mixer rather than by changing each sound, places the Trigger rules for the water, and a zone that reverberates for a cave or a church; it ticks <strong>Guessed places</strong> if you ask for it. When it tries the game, its report says how many sounds played in each group, what the scripts muted or muffled, and how long the player spent in each place that reverberates. For the ambience, it says which beds played, where, for how long and how loud, what the traffic, the crowd and the fast road gave, which occasional sounds went off and from where, and which files are missing.</p>
+<h3 id="measure-the-sound-of-a-test-run">Measure the sound of a test run<a class="headerlink" href="#measure-the-sound-of-a-test-run" title="Permanent link">&para;</a></h3>
+<p>The agent has no ears, but it can measure. Ask it to <strong>check the sound</strong>: it plays its run again, without a sound in the room, and the game's own mixer writes what the player would have heard to a WAV file, in your project's <code>.worldmint</code> folder. This file is replaced at each run, stops after 5 minutes, and never goes into your assets or the exported game. Its report gives it:</p>
+<ul>
+<li>the <strong>average level</strong> and the <strong>peak</strong> (0 dB is the loudest a sound card takes), and the time spent above, where the sound is squashed;</li>
+<li>the <strong>silences</strong>, and where the longest one is;</li>
+<li>the <strong>loudest</strong> sounds where the player was, and when;</li>
+<li>how many sounds played <strong>at once</strong>, and how many went on without being heard;</li>
+<li>the loudest <strong>echo</strong> of guessed places, with its delay;</li>
+<li>the sounds <strong>asked for and never heard</strong>, with the reason and the moment: too far, group muted, volume at zero, stopped at once, too many sounds, empty or unreadable file.</li>
+</ul>
+<p>The sound of videos, live streams and the other players' voices is not in it.</p>
+<p><strong>These numbers do not replace the ear</strong>: they tell that a sound plays, when and how loud, not whether it is beautiful or fits. Listen to the file, the agent gives you its path; or play.</p>
+<h2 id="make-a-music-with-ace-step">Make a music with ACE-Step<a class="headerlink" href="#make-a-music-with-ace-step" title="Permanent link">&para;</a></h2>
+<p>WorldMint ships no music and composes none. <strong>ACE-Step 1.5</strong>, a free music generator that runs on your computer, next to WorldMint, makes one from a sentence; the agent then wires it into your game. WorldMint does not install it or drive it.</p>
+<p><strong>What it needs</strong>: from its official pages, an NVIDIA graphics card (the Windows package needs CUDA 12.8) and 4 GB of graphics memory at the least (6 GB with its model that plans the piece); about 18 GB of disk (8 GB for the extracted package, 10 GB for its models), plus 2.4 GB for the archive while you extract it. Measured on 22 December 2026 on a 32 GB card, the editor open on a new project: 16.5 GB of graphics memory at the peak (it sizes itself on the card), 8 to 10 seconds for a 2-minute piece once loaded, and 70 to 80 seconds of loading when it starts. WorldMint can stay open; if the generator runs out of graphics memory, close the game and the editor while it works.</p>
+<ol>
+<li><strong>Install it</strong>: on its code page, <a href="https://github.com/ACE-Music/ACE-Step-1.5">https://github.com/ACE-Music/ACE-Step-1.5</a>, the "Windows portable package" link downloads <code>ACE-Step-1.5.7z</code> (2.4 GB). Extract it into a folder of its own (<code>C:\ACE-Step</code>, never inside your project), with the Windows file explorer or 7-Zip.</li>
+<li><strong>Start it</strong>: double-click <code>start_gradio_ui.bat</code>. If its window asks "Update now before starting? (Y/N)", <strong>N</strong> starts it as it is. The first start downloads its models (over 10 GB); then open <a href="http://127.0.0.1:7860">http://127.0.0.1:7860</a> in your browser.</li>
+<li><strong>Make a piece</strong>: <strong>Generation Mode</strong> on <strong>Simple</strong>; describe the music in one sentence in <strong>Song Description</strong> (style, instruments, mood, tempo: "calm orchestral exploration theme, soft strings, warm piano"); tick <strong>Instrumental</strong> for a background music; <strong>Create Sample</strong>. In <strong>Optional Parameters</strong>, untick <strong>Duration Auto</strong> and give the length, <strong>Audio Duration (seconds)</strong>: 60 to 180. Keep <strong>Audio Format</strong> on MP3 (or WAV, FLAC: WorldMint reads neither Opus nor AAC). Then <strong>Generate Music</strong>: by default, it makes two versions; listen, keep the best one, download it from its player.</li>
+<li><strong>Put it in the project</strong>: <strong>File &gt; Open project folder</strong>, copy the piece into its <code>assets</code> folder (a <code>music</code> subfolder is fine), then reopen the scene (<strong>File &gt; Open recent scene</strong>): the library reads its folders again when a scene opens.</li>
+<li><strong>Ask the agent</strong>: "make this piece the background music", "play it during the boss fight", "put it in the intro cutscene". It sets it in the <strong>Sounds</strong> system, in a <a href="../triggers/">Trigger</a> rule or in the <a href="../animation/#make-a-cutscene">cutscene</a>; it plays in the <strong>Music</strong> group.</li>
+</ol>
+<p><strong>One to three minutes</strong> are enough: the background music loops.</p>
+<p><strong>Before you publish</strong>, it is up to you to see to this:</p>
+<ul>
+<li>the music is made by an AI: say so wherever you are asked (a store page, the game's credits);</li>
+<li>listen to it: if it reminds you of a known song (a melody, a voice), make another one;</li>
+<li>never start from a protected work: no song you do not own as a source or a reference (its "Cover" and "Repaint" modes, reference audio), no lyrics of someone else;</li>
+<li>a work made only by an AI may not be protected by copyright: others could reuse it.</li>
+</ul>
+<p><strong>The licence</strong>, read again on 22 December 2026: ACE-Step's code is under the MIT licence; its model page, <a href="https://huggingface.co/ACE-Music/Ace-Step1.5">https://huggingface.co/ACE-Music/Ace-Step1.5</a>, is labelled MIT and says the music it makes may be used commercially, but the model has no licence file. Read that page again before you sell your game.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../controls/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Game controls">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Game controls
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../display-settings/" class="md-footer__link md-footer__link--next" aria-label="Next: Display settings">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Display settings
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.indexes","navigation.top","navigation.footer","search.highlight","content.code.copy","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>
